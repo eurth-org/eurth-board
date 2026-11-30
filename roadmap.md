@@ -8,7 +8,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 - **Delete the old Worker `eurth-heartbeat`:** Community Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
 - **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
-- **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Then the Monday reading asks Discord directly (no more refusals), and `?backfill=discord` reads the member count in every welcome message in #welcome-doormat, for Discord's real history. Waiting for the token and the channel's ID.
+- **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Then the Monday reading asks Discord directly (no more refusals), and `?backfill=discord` reads the member count in every welcome message in #welcome-doormat, for Discord's real history. The steps for Claude Code on the Mac are in `docs/handoff-discord.md`.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
 - **The forum report by itself:** with the Eurth.org connector's Data Explorer tools on (done in Discourse), a weekly scheduled task can run "Community Board: forum by week" and add posts and sign-ups history. This chat could not see the tools yet; a new chat should.
 - **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.
@@ -20,6 +20,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
 
+- **Patreon, real history** (16:55): paid plus free members month by month since March 2019, read from Patreon's Active members chart, replace the estimate.
 - **Section tabs in colour** (15:45): as on gov.eurth.org, each section has its own colour for its icon and its underline, the current section is bold, and the icon tips up when pointed at (not with reduced motion). The underline sits clear of the blue reading-progress line.
 - **Section tabs on phones** (14:35): as on gov.eurth.org, the section links keep their names on narrow screens and scroll sideways under the name, with round arrows at the ends, faded edges, an underline on the current section, and the current section kept in view.
 - **IIWiki milestones** (14:05): the 2,600th, 2,801st and 2,900th pages, as announced on the forum, are dots on the IIWiki line, and the estimate between them meets them. The details show the pace: about 4 new pages a week in early 2025, 8 in the first half of 2026, about 6.5 now.
