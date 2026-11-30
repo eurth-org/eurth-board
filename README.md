@@ -3,7 +3,7 @@
 **https://board.eurth.org**: the Eurth community's numbers, every week, on an airport-style board.
 
 - **Passengers:** forum members, active writers, posts, people online and likes.
-- **Arrivals:** a split-flap board with one row per Eurth platform (forum, NationStates, Discord, Reddit, the Eurth Deep Dive podcast, Patreon, Bluesky, Mastodon, X, Instagram, Threads). You can sort it and click a row for details.
+- **Arrivals:** a split-flap board with one row per Eurth platform (forum, NationStates, Discord, Reddit, the Eurth Deep Dive podcast, Patreon, Bluesky, Mastodon, X, Instagram, Threads, IIWiki). You can sort it and click a row for details.
 - **Flight paths:** weekly history per platform or as a total, as numbers or % change, over 4 weeks to a year, with CSV, PNG and SVG downloads. Estimates are dashed.
 - **Boarding:** roleplays by RP status ([Types of RP on Eurth](https://eurth.org/t/types-of-rp-on-eurth/18098)) and this week's busiest threads.
 - **Passport control:** new members, the latest introductions and every arrival route (search engines, Eurth's platforms and sites, Facebook, email and other sites).
@@ -13,9 +13,9 @@
 
 One Cloudflare Worker (`eurth-board`) does three jobs:
 
-1. **Every Monday at 05:44 UTC** it reads the public numbers: eurth.org (`about.json`, the members directory and the RP tags), NationStates, Bluesky and Mastodon. It also tries Discord and Reddit. It saves one row per metric per day in D1. A read that fails saves nothing, never a guess.
+1. **Every Monday at 05:44 UTC** it reads the public numbers: eurth.org (`about.json`, the members directory and the RP tags), NationStates, Bluesky, Mastodon and IIWiki (everything in Category:Eurth, as the Eurth topics template counts it, and what joined it in 30 days). It also tries Discord and Reddit. It saves one row per metric per day in D1. A read that fails saves nothing, never a guess.
 2. **It serves the page.** It builds this moment's data into `src/index.html`. The forum lists are cached for 15 minutes.
-3. **It serves the API:** `/api/board`, `/api/latest`, `/api/history?metric=a,b&weeks=52`, `/api/metrics` and `/api/runs`. `POST /api/collect` with `Authorization: Bearer <COLLECT_KEY>` runs a collection now.
+3. **It serves the API:** `/api/board`, `/api/latest`, `/api/history?metric=a,b&weeks=52`, `/api/metrics` and `/api/runs`. `POST /api/collect` with `Authorization: Bearer <COLLECT_KEY>` runs a collection now; `?backfill=iiwiki` saves IIWiki's estimated weekly history once.
 
 Some platforms refuse servers or show numbers only to signed-in visitors: Instagram, Threads, X, Patreon, the podcast, Reddit, and Discord without the bot token. For these, a weekly Claude scheduled task ("Eurth board weekly browser check-in", Mondays at 08:13 Brussels time) reads them in the browser on the Mac mini and writes them into D1. It also reads the forum's "Top referrers by browser pageviews" report.
 
@@ -24,7 +24,7 @@ Some platforms refuse servers or show numbers only to signed-in visitors: Instag
 D1 database `eurth-heartbeat` (`a90cf09a-67c4-44ef-9904-1f21f311efc8`), first used on 30 November 2026. See `schema.sql`.
 
 - `snapshots(day, metric, value, method, source, checked_at, note)`: `method` is `api`, `browser`, `derived` or `estimate`. The podcast's weekly history back to September 2024 is derived from its episode release dates. The weekly history before 30 November 2026 is `estimate`: forum members from sampled join dates, the other platforms as a straight line from the day the account started. The page draws estimates as dashed lines and never shows one as today's number.
-- `metrics`: the 28 metrics and what they mean.
+- `metrics`: the 30 metrics and what they mean.
 - `referrals`: the forum's referrals report, per day.
 - `runs`: each collection and its errors.
 

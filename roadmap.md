@@ -19,6 +19,8 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
 
+- **IIWiki** (11:50): a row for Eurth on IIWiki, read by the Worker every Monday: everything in Category:Eurth (2,937 on 30 November, the number the Eurth topics template shows) and what joined it in the last 30 days. History back to December 2024 is estimated from the dates pages joined the category.
+- **Platforms A to Z** (11:50): Flight paths lists the forum and Writers first, then the platforms alphabetically.
 - **Community Board** (11:25): the board's name, back to the one Stijn prefers, in the name's line, the page title, the search and sharing tags, the sharing card and the home-screen name.
 - **Manifest** (11:06): the weekly summary is now the Manifest, with the clipboard-list icon, and speaks of a manifest. Links to `#report` still arrive there.
 - **line-md icons that you see drawing** (11:06): as `@eurth/style` draws them, when they come into view and when pointed at or focused; a still drawing for reduced motion. Ticking a platform draws its tick; copy buttons turn the clipboard into a checked one.
