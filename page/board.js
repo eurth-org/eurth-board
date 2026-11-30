@@ -68,7 +68,7 @@ function spark(el,vals,meths,{stroke="currentColor",label="",unit=""}={}){
   if(!nn.length){el.innerHTML="";el._pts=null;return}
   const lo=Math.min(...nn),hi=Math.max(...nn),r=hi-lo||1;
   const pts=vals.map((v,i)=>v==null?null:[i/(k-1)*(w-6)+3,nn.length<2?h/2:h-3-(v-lo)/r*(h-8)]);
-  let d="",dd="";pts.forEach((p,i)=>{const q=pts[i-1];if(!p||!q)return;const sg=`M${q[0].toFixed(1)},${q[1].toFixed(1)}L${p[0].toFixed(1)},${p[1].toFixed(1)}`;if(meths[i]===EST||meths[i-1]===EST)dd+=sg;else d+=sg});
+  let d="",dd="",la=-9,lb=-9;pts.forEach((p,i)=>{const q=pts[i-1];if(!p||!q)return;const mv=`M${q[0].toFixed(1)},${q[1].toFixed(1)}`,ln=`L${p[0].toFixed(1)},${p[1].toFixed(1)}`;if(meths[i]===EST||meths[i-1]===EST){dd+=(lb===i-1?"":mv)+ln;lb=i}else{d+=(la===i-1?"":mv)+ln;la=i}});
   const dots=pts.map((p,i)=>p&&meths[i]!==EST&&(i===k-1||!pts[i-1]||!pts[i+1]||meths[i-1]===EST)?`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${stroke}"/>`:"").join("");
   el.innerHTML=`<svg aria-hidden="true">${nn.length<2?`<line x1="3" x2="${w-3}" y1="${h/2}" y2="${h/2}" stroke="${stroke}" stroke-opacity=".25" stroke-dasharray="2 4"/>`:""}<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${stroke}" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" stroke-opacity=".8"/>${dots}<circle class="hv" r="4" fill="none" stroke="${stroke}" stroke-width="2" opacity="0"/></svg>`;el._pts=pts};
  new ResizeObserver(draw).observe(el);
@@ -148,8 +148,8 @@ function drawChart(target=chartEl,opts={}){
    i=e+1}
   const lastI=stack.map((r,i)=>r?i:-1).filter(i=>i>=0).pop();if(lastI!=null){const r=stack[lastI][j];if(r[1]-r[0]>0)labs.push({y:ys((r[0]+r[1])/2),t:s.p.short,c:s.p.color})}});
   const lastI=stack.map((r,i)=>r?i:-1).filter(i=>i>=0).pop();const top=stack[lastI][stack[lastI].length-1][1];marks+=`<circle cx="${xs(lastI)}" cy="${ys(top)}" r="5" fill="var(--ink)"/>`}
- else ss.forEach(s=>{let d="",dd="";for(let i=1;i<k;i++){if(s.v[i]==null||s.v[i-1]==null)continue;const sg=`M${xs(i-1).toFixed(1)},${ys(s.v[i-1]).toFixed(1)}L${xs(i).toFixed(1)},${ys(s.v[i]).toFixed(1)}`;if(s.m[i]===EST||s.m[i-1]===EST)dd+=sg;else d+=sg}
-  const sw=opts.single?3:2.5;marks+=`<path d="${d}" fill="none" stroke="${s.p.color}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${s.p.color}" stroke-width="${sw}" stroke-dasharray="5 5" stroke-linecap="round"/>`;
+ else ss.forEach(s=>{let d="",dd="",la=-9,lb=-9;for(let i=1;i<k;i++){if(s.v[i]==null||s.v[i-1]==null)continue;const mv=`M${xs(i-1).toFixed(1)},${ys(s.v[i-1]).toFixed(1)}`,ln=`L${xs(i).toFixed(1)},${ys(s.v[i]).toFixed(1)}`;if(s.m[i]===EST||s.m[i-1]===EST){dd+=(lb===i-1?"":mv)+ln;lb=i}else{d+=(la===i-1?"":mv)+ln;la=i}}
+  const sw=opts.single?3:2.5;marks+=`<path d="${d}" fill="none" stroke="${s.p.color}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${s.p.color}" stroke-width="${sw}" stroke-dasharray="6 5" stroke-linejoin="round"/>`;
   const cnt=s.v.filter((v,i)=>v!=null&&s.m[i]!==EST).length;s.v.forEach((v,i)=>{if(v!=null&&s.m[i]!==EST&&(cnt<=14||i===k-1||s.v[i-1]==null||s.m[i-1]===EST))marks+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===k-1?5:3.5}" fill="${s.p.color}" stroke="var(--surface)" stroke-width="1.5"/>`});
   const li=s.v.map((v,i)=>v!=null?i:-1).filter(i=>i>=0).pop();if(li!=null)labs.push({y:ys(s.v[li]),t:s.p.short+" "+tf(s.v[li]),c:s.p.color})});
  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<16)labs[i].y=labs[i-1].y+16;
