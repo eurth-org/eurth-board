@@ -23,6 +23,15 @@ const icon = read(path.join(root, 'page/icon.svg')).trim();
 const yurt = read(path.join(styleDir, 'src/assets/eurth-yurt-circle.svg')).trim();
 const css = read(path.join(styleDir, 'dist/eurth.css'));
 const lineSrc = read(path.join(styleDir, 'src/line-md.js'));
+// The Deluminator's own drawn icons (sun, moon, auto), taken from @eurth/style's component.
+const delumSrc = read(path.join(styleDir, 'src/components/Deluminator.svelte'));
+const delum = Object.fromEntries(['sun', 'moon', 'auto'].map((n) => {
+  const m = delumSrc.match(new RegExp(`const ${n} =\\s*'([^']+)'`));
+  if (!m) throw new Error(`Deluminator icon not found: ${n}`);
+  return [n, m[1]];
+}));
+// Every Eurth tool with its launch date. The Worker shows only the launched ones, at request time.
+fs.copyFileSync(path.join(styleDir, 'tools.json'), path.join(root, 'src/tools.json'));
 
 const keys = [...new Set((tpl + js).match(/\b(fa|fab|ln):[a-zA-Z0-9]+/g))];
 const icons = {};
@@ -51,7 +60,7 @@ const out = tpl
   .replaceAll('__YURT__', () => yurt)
   .replace('__FONT600__', () => font(600))
   .replace('__FONT700__', () => font(700))
-  .replace('/*__BOARD_JS__*/', () => js.replace('__ICONS__', () => JSON.stringify(icons).replace(/</g, '\\u003c')));
+  .replace('/*__BOARD_JS__*/', () => js.replace('__ICONS__', () => JSON.stringify(icons).replace(/</g, '\\u003c')).replace('__DELUM__', () => JSON.stringify(delum).replace(/</g, '\\u003c')));
 fs.writeFileSync(path.join(root, 'src/index.html'), out);
 fs.writeFileSync(path.join(root, 'src/icon.svg'), icon);
 console.log(`src/index.html: ${keys.length} icons, ${Math.round(out.length / 1024)} KB`);

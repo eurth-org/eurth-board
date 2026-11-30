@@ -43,12 +43,14 @@
 body{overflow-x:clip}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ic{display:inline-flex;width:1em;height:1em;flex:none}.ic svg{width:100%;height:100%;display:block}
-.eu-topbar .eu-bar{justify-content:space-between}
-.eu-topbar .lbl{white-space:nowrap}
+.eu-chevron{display:inline-flex;width:20px;height:20px}
+.eu-deluminator-slot .ic,.eu-deluminator-slot svg{width:24px;height:24px}
+.eu-masthead .eu-brand{flex:none;white-space:nowrap}
 .eu-masthead .eu-bar{flex-wrap:nowrap;gap:12px}
 .eu-mark svg{width:100%;height:100%;display:block}
 .secnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .secnav::-webkit-scrollbar{display:none}
+@media(min-width:1240px){.secnav{mask-image:none}}
 .secnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--radius-md);color:var(--ink);font:var(--type-label);text-decoration:none;white-space:nowrap}
 .secnav a .ic{font-size:18px;color:var(--accent-text)}
 .secnav a:hover{background:var(--hover)}
@@ -121,18 +123,27 @@ body{overflow-x:clip}
 .bfoot{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 18px;border-top:1px solid #1f2326;font:13px/18px var(--font-sans);color:#bac1b5}
 .bfoot span{display:inline-flex;gap:6px;align-items:center}
 /* chart */
-.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-bottom:16px}
-.grp{display:grid;gap:6px}
-.grp>span{font:var(--type-label);color:var(--ink-muted)}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg .eu-btn{padding-inline:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:var(--type-label);cursor:pointer}
-.chip i{width:12px;height:12px;border-radius:3px;background:var(--c)}
-.chip[aria-pressed=false]{color:var(--ink-muted);border-style:dashed}
-.chip[aria-pressed=false] i{background:none;outline:2px solid var(--c);outline-offset:-2px}
-.chip:disabled{opacity:.5;cursor:not-allowed}
-.chip .ic{font-size:16px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.seg{display:inline-flex;padding:3px;gap:2px;border:2px solid var(--line-strong);border-radius:var(--radius-md);background:var(--surface)}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:calc(var(--radius-md) - 4px);background:none;color:var(--ink);font:var(--type-label);cursor:pointer;white-space:nowrap}
+.seg button:hover{background:var(--hover)}
+.seg button[aria-pressed=true]{background:var(--selected);color:var(--on-selected)}
+.seg button:disabled{color:var(--ink-muted);background:none;cursor:not-allowed;opacity:.55}
+.chips{border:0;margin:0 0 16px;padding:0;display:grid;gap:4px}
+.chipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 8px}
+.chip{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 10px;border:0;border-radius:var(--radius-md);background:none;color:var(--ink);font:var(--type-label);text-align:left;cursor:pointer}
+.chip:hover{background:var(--hover)}
+.chip .box{flex:none;display:grid;place-items:center;width:20px;height:20px;border:2px solid var(--line-strong);border-radius:4px;background:var(--surface);color:#fff}
+.chip .box .ic{font-size:12px;opacity:0}
+.chip[aria-checked=true] .box{background:var(--c);border-color:var(--c)}
+.chip[aria-checked=true] .box .ic{opacity:1}
+.chip>.ic{font-size:16px;color:var(--ink-muted)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.chip:disabled:hover{background:none}
+.chipacts{display:flex;gap:4px}
+.linkbtn{min-height:44px;padding:0 10px;border:0;background:none;color:var(--accent-text);font:var(--type-label);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkbtn:hover{color:var(--ink)}
+@media(max-width:600px){.tools .seg{flex:1 1 auto}.seg button{flex:1 0 auto;min-width:max-content;padding:0 10px}.chipgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chartcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:18px 18px 12px}
 .chartcard h3{font:var(--type-subtitle);margin:0 0 4px}
 .chartcard .sub{margin:0 0 8px;color:var(--ink-muted);font:var(--type-body-sm)}
@@ -202,10 +213,17 @@ svg .lab{font-weight:700}
 .stat .v{font:700 40px/1.1 var(--font-sans);letter-spacing:-.02em}
 .stat .k{font:var(--type-body-sm);color:var(--ink-muted)}
 .routes{display:grid;gap:8px}
-.route{display:grid;grid-template-columns:130px minmax(0,1fr) 40px;gap:12px;align-items:center;font:var(--type-body-sm)}
+.route{display:grid;grid-template-columns:168px minmax(0,1fr) 40px;gap:12px;align-items:center;font:var(--type-body-sm)}
 .route span{display:inline-flex;gap:8px;align-items:center}
 .route .ic{font-size:18px;color:var(--accent-text)}
-.route div{height:14px;border-radius:3px;background:var(--accent-fill)}
+.route div{height:14px;border-radius:3px;background:var(--line-strong);opacity:.6}
+.route.own div{background:var(--accent-fill);opacity:1}
+.route span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.route:not(.own) .ic{color:var(--ink-muted)}
+.routekey{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;font:var(--type-note);color:var(--ink-muted)}
+.routekey span{display:inline-flex;align-items:center;gap:6px}
+.routekey i{width:14px;height:10px;border-radius:2px;background:var(--accent-fill)}
+.routekey i.o{background:var(--line-strong);opacity:.6}
 .routenote{display:flex;gap:10px;margin:12px 0 0;font:var(--type-body-sm);color:var(--ink-muted)}
 .routenote .ic{font-size:16px;margin-top:2px;color:var(--accent-text)}
 .route b{text-align:right}
@@ -247,7 +265,7 @@ svg .lab{font-weight:700}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi+.kpi{padding:14px 10px 6px 0;border-left:0;border-top:1px solid #22222240}.kpi:first-child{grid-column:1/-1;border-top:0}.kpi:nth-child(n+2):nth-child(odd){padding-left:12px;border-left:1px solid #22222240}
 .milestone{grid-template-columns:auto minmax(0,1fr)}.milestone .bar{grid-column:1/-1;grid-row:2}
 .brow{grid-template-columns:minmax(0,1fr) max-content 18px;gap:10px;padding-inline:12px}.brow>.code,.brow>.chg,.brow>.st,.brow>.how,.brow>.bspark{display:none}.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secnav{order:2;flex-basis:100%;margin:0 -8px;justify-content:space-between;mask-image:none}.f{width:17px;height:26px;font-size:19px}.f.cm{width:7px}.dest .ic{font-size:20px}.dest b{font-size:16px}.bhead{padding-inline:12px}
-.chart{height:300px}.stats{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:104px minmax(0,1fr) 32px}.sharelinks{grid-template-columns:minmax(0,1fr)}.chartcard{padding:14px 10px 10px}}
+.chart{height:300px}.stats{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:128px minmax(0,1fr) 32px}.sharelinks{grid-template-columns:minmax(0,1fr)}.chartcard{padding:14px 10px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
@@ -256,12 +274,13 @@ svg .lab{font-weight:700}
 <a class="eu-skip vh" href="#main">Skip to the numbers</a>
 <header class="eu-header" id="top">
   <div class="eu-topbar"><div class="eu-bar">
-        <nav class="eu-nav" aria-label="Eurth" style="display:flex;gap:8px;flex-wrap:nowrap">
-      <a class="eu-barlink" href="https://eurth.org" data-i="fa:comments"><span class="lbl">Forums</span></a>
-      <a class="eu-barlink" href="https://map.eurth.org" data-i="fa:globe"><span class="lbl">Map</span></a>
-      <a class="eu-barlink" href="https://news.eurth.org" data-i="fa:newspaper"><span class="lbl">News</span></a>
-      <a class="eu-barlink" href="https://status.eurth.org" data-i="fa:heartPulse"><span class="lbl">Status</span></a>
-    </nav>
+    <div class="eu-header-actions">
+      <details class="eu-menu" id="toolsmenu">
+        <summary class="eu-barlink">Tools <span class="eu-chevron" data-i="ln:chevronDown"></span></summary>
+        <ul class="eu-menu-list" id="toolslist"><li><a href="https://tools.eurth.org/?ref=board.eurth.org">All tools<span>Free worldbuilding tools</span></a></li></ul>
+      </details>
+      <span class="eu-deluminator-slot"><button type="button" class="eu-btn eu-btn--icon" id="delum" aria-label="Theme: Auto, light or dark as your device is set. Click to switch."></button></span>
+    </div>
   </div></div>
   <div class="eu-masthead">
     <div class="eu-bar">
@@ -295,18 +314,18 @@ svg .lab{font-weight:700}
     <div class="shead">
       <div class="sicon" data-i="fa:planeArrival"></div>
       <h2 id="h-dep">Arrivals</h2>
-      <p class="lead">Every place Eurth has landed online, one row per platform.</p>
+      <p class="lead">The people who follow, join and write with Eurth, platform by platform.</p>
       <dl class="why">
-        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>Today's number for each platform, how it was checked, and its status. Sort by any column. Click a row for details and a link to the platform.</dd></div>
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>How many people follow or join Eurth on each platform, the change in the last 30 days, and how the number was checked. Sort by any column. Click a row for details and a link to the platform.</dd></div>
         <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>On time: checked today. Check pending: a number that still needs confirming. Delayed: waiting for the weekly browser check-in.</dd></div>
-        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>One look shows where the community gathers outside the forum, and which channels need care.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>One look shows where people find and follow Eurth outside the forum, and which channels need care.</dd></div>
       </dl>
     </div>
     <div class="board" role="table" aria-label="Arrivals board">
       <div class="bhead"><span>Arrivals</span><small id="bweek"></small></div>
       <div class="brow th" role="row" id="thead"><span class="code"><button class="sort" data-sort="code">Flight</button></span><span class="dest"><button class="sort" data-sort="name">Platform</button></span><span class="num"><button class="sort" data-sort="value">Members</button></span><span class="chg">Last 30 days</span><span class="bspark">12 weeks</span><span class="how"><button class="sort" data-sort="how">Check-in</button></span><span class="st"><button class="sort" data-sort="status">Status</button></span><span class="go"></span></div>
       <div id="rows"></div>
-      <div class="bfoot"><span><span data-i="fa:robot"></span>API: read on its own every Monday</span><span><span data-i="fa:windowMaximize"></span>Browser: Claude reads the page</span><span>Each number is a dated snapshot. History starts on 30 November 2026.</span></div>
+      <div class="bfoot"><span><span data-i="fa:robot"></span>API: read on its own every Monday</span><span><span data-i="fa:windowMaximize"></span>Browser: Claude reads the page</span><span>Weekly checks started on 30 November 2026. Dashed lines before then are estimates.</span></div>
     </div>
   </div>
 </section>
@@ -318,22 +337,22 @@ svg .lab{font-weight:700}
       <h2 id="h-paths">Flight paths</h2>
       <p class="lead">How each platform grows over time, alone or all together.</p>
       <dl class="why">
-        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>One line per platform. Pick platforms, a period, and see each trend or the combined reach. Hover for the numbers.</dd></div>
-        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>Each dot is a weekly number. % change compares each platform with the start of the period. All together adds up the platforms, so one person can count more than once.</dd></div>
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>One line per platform. Pick platforms and a period, and see each trend or the total reach. Hover for the numbers.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>Each dot is a checked weekly number. A dashed line is an estimate, drawn from join dates or from the day the account started. % change compares each platform with the start of the period. Total adds up the platforms, so one person can count more than once.</dd></div>
         <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>Spot upticks after a campaign, an event or a podcast episode, and see slow-downs early.</dd></div>
       </dl>
     </div>
     <div class="tools">
-      <div class="grp"><span>Show</span><div class="seg" id="mode"><button class="eu-btn" data-v="each">Each platform</button><button class="eu-btn" data-v="sum">All together</button></div></div>
-      <div class="grp" id="scalegrp"><span>Scale</span><div class="seg" id="scale"><button class="eu-btn" data-v="num">Numbers</button><button class="eu-btn" data-v="pct">% change</button></div></div>
-      <div class="grp"><span>Period</span><div class="seg" id="period"><button class="eu-btn" data-v="4">4 weeks</button><button class="eu-btn" data-v="12">12 weeks</button><button class="eu-btn" data-v="26">6 months</button><button class="eu-btn" data-v="52">1 year</button></div></div>
+      <div class="seg" id="mode" role="group" aria-label="Show"><button data-v="each">Platform</button><button data-v="sum">Total</button></div>
+      <div class="seg" id="scale" role="group" aria-label="Scale"><button data-v="num"># Numbers</button><button data-v="pct">% Change</button></div>
+      <div class="seg" id="period" role="group" aria-label="Period"><button data-v="4" aria-label="4 weeks">4w</button><button data-v="13" aria-label="3 months">3mo</button><button data-v="26" aria-label="6 months">6mo</button><button data-v="52" aria-label="1 year">1y</button></div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Platforms"></div>
+    <fieldset class="chips"><legend class="vh">Platforms</legend><div class="chipgrid" id="chips"></div><div class="chipacts"><button type="button" class="linkbtn" data-all="1">Select all</button><button type="button" class="linkbtn" data-none="1">Clear</button></div></fieldset>
     <div class="chartcard">
       <h3 id="ctitle"></h3>
       <p class="sub" id="csub"></p>
       <div class="chart" id="chart" tabindex="0" role="img" aria-label="Chart"></div>
-      <div class="legendnote"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="currentColor"/></svg>Weekly number</span><span>Use the arrow keys on the chart to step through weeks.</span></div>
+      <div class="legendnote"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="currentColor"/></svg>Checked number</span><span><svg width="28" height="12"><line x1="2" x2="26" y1="6" y2="6" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 4"/></svg>Estimate</span><span>Use the arrow keys on the chart to step through weeks.</span></div>
     </div>
     <div class="actions" id="chartActions">
       <button class="eu-btn eu-btn--primary" data-act="link"><span data-i="ln:link"></span>Copy link</button>
@@ -422,7 +441,7 @@ svg .lab{font-weight:700}
 <footer class="eu-footer">
   <div class="wrap foot2">
     <p><span class="ic" style="font-size:22px;margin-top:0">__YURT__</span><span>Made with love <span class="ic heart" data-i="ln:heartFilled" style="color:var(--love);vertical-align:-2px"></span> by <a href="https://eurth.org/u/orioni">Orioni</a> for <a href="https://eurth.org">Eurth</a>, a worldbuilding and roleplay community, and the people who live in it. Going strong since 2004.</span></p>
-    <p><span data-i="fa:clock"></span><span>The numbers are saved every Monday by a small Cloudflare Worker, and history starts on 30 November 2026. Forum lists refresh every 15 minutes.</span></p>
+    <p><span data-i="fa:clock"></span><span>The numbers are saved every Monday by a small Cloudflare Worker. Weekly checks started on 30 November 2026; the dashed history before then is estimated from join dates and first posts. Forum lists refresh every 15 minutes.</span></p>
     <p><span data-i="fa:copyright"></span><span>Icons by Font Awesome (CC BY 4.0) and line-md (MIT).</span></p>
   </div>
   <div class="eu-bottombar"><div class="eu-bar">

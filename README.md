@@ -4,9 +4,9 @@
 
 - **Passengers:** forum members, active writers, posts, people online and likes.
 - **Arrivals:** a split-flap board with one row per Eurth platform (forum, NationStates, Discord, Reddit, the Eurth Deep Dive podcast, Patreon, Bluesky, Mastodon, X, Instagram, Threads). You can sort it and click a row for details.
-- **Flight paths:** weekly history per platform or all together, as numbers or % change, with CSV, PNG and SVG downloads.
+- **Flight paths:** weekly history per platform or as a total, as numbers or % change, over 4 weeks to a year, with CSV, PNG and SVG downloads. Estimates are dashed.
 - **Boarding:** roleplays by RP status ([Types of RP on Eurth](https://eurth.org/t/types-of-rp-on-eurth/18098)) and this week's busiest threads.
-- **Passport control:** new members, the latest introductions and visits from Eurth's own platforms.
+- **Passport control:** new members, the latest introductions and every arrival route (search engines, Eurth's platforms and sites, Facebook, email and other sites).
 - **Flight report:** a weekly summary to paste on the forum or Discord.
 
 ## How it works
@@ -23,7 +23,7 @@ Some platforms refuse servers or show numbers only to signed-in visitors: Instag
 
 D1 database `eurth-heartbeat` (`a90cf09a-67c4-44ef-9904-1f21f311efc8`), first used on 30 November 2026. See `schema.sql`.
 
-- `snapshots(day, metric, value, method, source, checked_at, note)`: `method` is `api`, `browser` or `derived`. The podcast's weekly history back to September 2024 is derived from its episode release dates.
+- `snapshots(day, metric, value, method, source, checked_at, note)`: `method` is `api`, `browser`, `derived` or `estimate`. The podcast's weekly history back to September 2024 is derived from its episode release dates. The weekly history before 30 November 2026 is `estimate`: forum members from sampled join dates, the other platforms as a straight line from the day the account started. The page draws estimates as dashed lines and never shows one as today's number.
 - `metrics`: the 28 metrics and what they mean.
 - `referrals`: the forum's referrals report, per day.
 - `runs`: each collection and its errors.
@@ -45,6 +45,6 @@ npx wrangler dev       # local
 
 Every push to `main` deploys through `.github/workflows/deploy.yml`, with the organisation secret `CLOUDFLARE_API_TOKEN`.
 
-The page follows [@eurth/style](https://style.eurth.org): the shared header and footer, tokens and stylesheet, Font Awesome Free and line-md icons, and no requests to other addresses from the visitor's browser (only the members' avatars come from eurth.org).
+The page follows [@eurth/style](https://style.eurth.org): the shared header (Tools menu and Deluminator; the Worker lists only tools whose launch date has passed) and footer, tokens and stylesheet, Font Awesome Free and line-md icons, and no requests to other addresses from the visitor's browser (only the members' avatars come from eurth.org).
 
 Made with love by [Orioni](https://eurth.org/u/orioni) for [Eurth](https://eurth.org).

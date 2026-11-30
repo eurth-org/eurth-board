@@ -1,0 +1,26 @@
+{
+  "$comment": "Every Eurth tool: name, address, one-line pitch and launch date. The Tools menu, the footer and the hub read this through '@eurth/style/build' and show only what has launched at build time, so no site mentions a tool before its door opens. kind: 'tool' (in the Tools menu and the footer), 'hub' (the 'All tools' link), 'site' (the rest of Eurth: the hub lists it, the footer links it by hand). launch: an ISO time with its offset; doors open at 00:00 Europe/Brussels. door: its number in the 2026 advent calendar.",
+  "version": 1,
+  "tools": [
+    { "id": "map", "kind": "site", "name": "Map", "url": "https://map.eurth.org", "pitch": "The world of Eurth, flat or as a globe", "launch": "2026-09-09T00:00:00+02:00" },
+    { "id": "news", "kind": "site", "name": "Newsroom", "url": "https://news.eurth.org", "pitch": "News from across the wurld", "launch": "2026-09-28T00:00:00+02:00" },
+    { "id": "gov", "kind": "tool", "name": "Governmint", "url": "https://gov.eurth.org", "pitch": "Mint a government and see what you made", "launch": "2026-10-29T00:00:00+01:00" },
+    { "id": "flag", "kind": "tool", "name": "Flagwright", "url": "https://flag.eurth.org", "pitch": "Flags made to fly", "launch": "2026-11-12T00:00:00+01:00" },
+    { "id": "tools", "kind": "hub", "name": "Tools", "url": "https://tools.eurth.org", "pitch": "Free worldbuilding tools", "launch": "2026-11-15T00:00:00+01:00" },
+    { "id": "arms", "kind": "tool", "name": "Arms", "url": "https://arms.eurth.org", "pitch": "Coats of arms that follow the rules", "launch": "2026-12-10T00:00:00+01:00", "door": 1},
+    { "id": "seats", "kind": "tool", "name": "Seats", "url": "https://seats.eurth.org", "pitch": "Turn votes into seats", "launch": "2026-12-11T00:00:00+01:00", "door": 2},
+    { "id": "names", "kind": "tool", "name": "Names", "url": "https://names.eurth.org", "pitch": "One naming language per nation", "launch": "2026-12-12T00:00:00+01:00", "door": 3},
+    { "id": "cities", "kind": "tool", "name": "Cities", "url": "https://cities.eurth.org", "pitch": "How big your cities should be", "launch": "2026-12-13T00:00:00+01:00", "door": 4},
+    { "id": "stats", "kind": "tool", "name": "Stats", "url": "https://stats.eurth.org", "pitch": "Is my nation realistic?", "launch": "2026-12-14T00:00:00+01:00", "door": 5},
+    { "id": "dynasty", "kind": "tool", "name": "Dynasty", "url": "https://dynasty.eurth.org", "pitch": "Who gets the crown?", "launch": "2026-12-15T00:00:00+01:00", "door": 6},
+    { "id": "cal", "kind": "tool", "name": "Calendar", "url": "https://cal.eurth.org", "pitch": "Your world, your weeks", "launch": "2026-12-16T00:00:00+01:00", "door": 7},
+    { "id": "time", "kind": "tool", "name": "Time", "url": "https://time.eurth.org", "pitch": "Your history, on a timeline", "launch": "2026-12-17T00:00:00+01:00", "door": 8},
+    { "id": "bank", "kind": "tool", "name": "Bank", "url": "https://bank.eurth.org", "pitch": "Money with your nation's face on it", "launch": "2026-12-18T00:00:00+01:00", "door": 9},
+    { "id": "passport", "kind": "tool", "name": "Passport", "url": "https://passport.eurth.org", "pitch": "Passports and ID cards for your nation", "launch": "2026-12-19T00:00:00+01:00", "door": 10},
+    { "id": "rank", "kind": "tool", "name": "Rank", "url": "https://rank.eurth.org", "pitch": "Rank insignia for your forces", "launch": "2026-12-20T00:00:00+01:00", "door": 11},
+    { "id": "anthem", "kind": "tool", "name": "Anthem", "url": "https://anthem.eurth.org", "pitch": "Words for your anthem", "launch": "2026-12-21T00:00:00+01:00", "door": 12},
+    { "id": "prompt", "kind": "tool", "name": "Prompts", "url": "https://prompt.eurth.org", "pitch": "A worldbuilding prompt a day", "launch": "2026-12-22T00:00:00+01:00", "door": 13},
+    { "id": "wiki", "kind": "tool", "name": "Wiki", "url": "https://wiki.eurth.org", "pitch": "Your country, wiki-ready", "launch": "2026-12-23T00:00:00+01:00", "door": 14},
+    { "id": "card", "kind": "tool", "name": "Card", "url": "https://card.eurth.org", "pitch": "Everything about your nation, on one card", "launch": "2026-12-24T00:00:00+01:00", "door": 15}
+  ]
+}

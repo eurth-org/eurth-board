@@ -16,6 +16,7 @@ import PAGE from './index.html';
 import ICON from './icon.svg';
 import OG from './og.png';
 import TOUCH from './apple-touch-icon.png';
+import TOOLS from './tools.json';
 
 const UA = 'eurth-board/1.0 (+https://board.eurth.org)';
 const FORUM = 'https://eurth.org';
@@ -196,7 +197,7 @@ async function forumLists() {
 async function buildBoard(env) {
   const latestQ = env.DB.prepare(
     `SELECT s.metric, s.day, s.value, s.method, s.source FROM snapshots s
-     WHERE s.day = (SELECT MAX(day) FROM snapshots t WHERE t.metric = s.metric)`).all();
+     WHERE s.method != 'estimate' AND s.day = (SELECT MAX(day) FROM snapshots t WHERE t.metric = s.metric AND t.method != 'estimate')`).all();
   const histQ = env.DB.prepare(`SELECT metric, day, value, method FROM snapshots WHERE day >= date('now', '-2 years') ORDER BY metric, day`).all();
   const runQ = env.DB.prepare(`SELECT started_at, trigger, saved, errors FROM runs WHERE trigger = 'cron' ORDER BY id DESC LIMIT 1`).first();
   const refDayQ = env.DB.prepare('SELECT MAX(day) AS day FROM referrals').first();
@@ -213,6 +214,10 @@ async function buildBoard(env) {
     run: run || null,
     referrals: { day: refDay?.day || null, source: refs[0]?.source || null, rows: refs.map((r) => [r.referrer, r.route, r.visits]) },
     ...forum,
+    // The Tools menu: only tools whose door has opened, checked here and not in the visitor's browser.
+    tools: TOOLS.tools
+      .filter((t) => (t.kind === 'tool' || t.kind === 'hub') && Date.parse(t.launch) <= Date.now())
+      .map(({ name, url, pitch, kind }) => ({ name, url, pitch, kind })),
   };
 }
 

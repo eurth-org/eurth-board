@@ -26,7 +26,8 @@ const END=monday(toD(LAST));
 const N=53;const W=[];for(let i=N-1;i>=0;i--)W.push(new Date(END.getTime()-i*7*DAY));
 const FIRST=Object.entries(D.history||{}).filter(([m])=>m!=="podcast_episodes").flatMap(([,r])=>r.map(x=>x[0])).sort()[0]||LAST;
 function weekly(metric){const v=Array(N).fill(null),m=Array(N).fill(null);for(const [d,x,meth] of (D.history?.[metric]||[])){const i=Math.round((monday(toD(d))-W[0])/(7*DAY));if(i>=0&&i<N){v[i]=x;m[i]=meth}}return{v,m}}
-const methodName={api:"read by the Worker",browser:"read in the browser",derived:"from episode dates"};
+const methodName={api:"read by the Worker",browser:"read in the browser",derived:"from episode dates",estimate:"estimate, not a checked number"};
+const EST="estimate";
 function before(metric,days){const rows=D.history?.[metric]||[];const lim=iso(new Date(toD(LAST).getTime()-days*DAY));let r=null;for(const x of rows)if(x[0]<=lim)r=x;return r}
 
 /* ---------- platforms ---------- */
@@ -50,7 +51,7 @@ const status=p=>p.value==null?["Awaiting check-in","wait"]:p.day<iso(END)?["Dela
 function change(p){
  if(p.value==null)return "Awaiting check-in";
  const b=before(p.metric,28);
- if(b){const d=p.value-b[1];return `<b class="${d>0?"":"flat"}">${d>0?"▲ +":d<0?"▼ −":"■ "}${fmt(Math.abs(d))}</b> since ${short(b[0])}`}
+ if(b){const d=p.value-b[1],e=b[2]===EST;return `<b class="${d>0?"":"flat"}"${e?' title="Compared with an estimate"':""}>${d>0?"▲":d<0?"▼":"■"} ${e?"≈":""}${d>0?"+":d<0?"−":""}${fmt(Math.abs(d))}</b> since ${short(b[0])}`}
  if(p.id==="forum"&&val("forum_signups_30d")!=null)return `<b>▲ +${fmt(val("forum_signups_30d"))}</b> joined`;
  if(p.id==="active"&&val("forum_members"))return `${(p.value/val("forum_members")*100).toFixed(1)}% of all members`;
  if(p.extra&&p.extra())return esc(p.extra());
@@ -67,9 +68,9 @@ function spark(el,vals,meths,{stroke="currentColor",label="",unit=""}={}){
   if(!nn.length){el.innerHTML="";el._pts=null;return}
   const lo=Math.min(...nn),hi=Math.max(...nn),r=hi-lo||1;
   const pts=vals.map((v,i)=>v==null?null:[i/(k-1)*(w-6)+3,nn.length<2?h/2:h-3-(v-lo)/r*(h-8)]);
-  let d="";pts.forEach((p,i)=>{if(!p)return;d+=(d&&pts[i-1]?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)});
-  const dots=pts.map((p,i)=>p&&(i===k-1||!pts[i-1]&&!pts[i+1])?`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${stroke}"/>`:"").join("");
-  el.innerHTML=`<svg aria-hidden="true">${nn.length<2?`<line x1="3" x2="${w-3}" y1="${h/2}" y2="${h/2}" stroke="${stroke}" stroke-opacity=".25" stroke-dasharray="2 4"/>`:""}<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${dots}<circle class="hv" r="4" fill="none" stroke="${stroke}" stroke-width="2" opacity="0"/></svg>`;el._pts=pts};
+  let d="",dd="";pts.forEach((p,i)=>{const q=pts[i-1];if(!p||!q)return;const sg=`M${q[0].toFixed(1)},${q[1].toFixed(1)}L${p[0].toFixed(1)},${p[1].toFixed(1)}`;if(meths[i]===EST||meths[i-1]===EST)dd+=sg;else d+=sg});
+  const dots=pts.map((p,i)=>p&&meths[i]!==EST&&(i===k-1||!pts[i-1]||!pts[i+1]||meths[i-1]===EST)?`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${stroke}"/>`:"").join("");
+  el.innerHTML=`<svg aria-hidden="true">${nn.length<2?`<line x1="3" x2="${w-3}" y1="${h/2}" y2="${h/2}" stroke="${stroke}" stroke-opacity=".25" stroke-dasharray="2 4"/>`:""}<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${stroke}" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round" stroke-opacity=".8"/>${dots}<circle class="hv" r="4" fill="none" stroke="${stroke}" stroke-width="2" opacity="0"/></svg>`;el._pts=pts};
  new ResizeObserver(draw).observe(el);
  el.addEventListener("pointermove",e=>{if(!el._pts)return;const b=el.getBoundingClientRect();let i=Math.max(0,Math.min(k-1,Math.round((e.clientX-b.left-3)/(b.width-6)*(k-1))));
   if(vals[i]==null){let best=null;vals.forEach((v,j)=>{if(v!=null&&(best==null||Math.abs(j-i)<Math.abs(best-i)))best=j});if(best==null)return;i=best}
@@ -116,12 +117,12 @@ $("#thead").addEventListener("click",e=>{const b=e.target.closest(".sort");if(!b
 
 /* ---------- flight paths chart ---------- */
 const charted=P.filter(p=>p.points>0);
-const S={mode:"each",scale:"num",period:12,on:new Set(["forum","ns","discord","patreon","reddit"].filter(id=>byId[id].points))};
+const S={mode:"each",scale:"num",period:52,on:new Set(["forum","ns","discord","patreon","reddit"].filter(id=>byId[id].points))};
 const chipsEl=$("#chips");
-function renderChips(){chipsEl.innerHTML=P.map(p=>{const dis=!p.points||(S.mode==="sum"&&p.kind!=="audience");return `<button class="chip" style="--c:${p.color}" data-p="${p.id}" aria-pressed="${S.on.has(p.id)&&!dis}" ${dis?"disabled":""} title="${dis?(p.points?"Not people, so not added up":"No number yet"):""}"><i></i>${ic(p.icon)}${esc(p.short)}</button>`}).join("")+`<button class="chip" data-all="1" style="--c:var(--ink)">All</button><button class="chip" data-none="1" style="--c:var(--ink)">None</button>`}
-function setSeg(id,v){document.querySelectorAll(`#${id} .eu-btn`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==String(v))))}
+function renderChips(){chipsEl.innerHTML=P.map(p=>{const dis=!p.points||(S.mode==="sum"&&p.kind!=="audience");return `<button type="button" class="chip" role="checkbox" style="--c:${p.color}" data-p="${p.id}" aria-checked="${S.on.has(p.id)&&!dis}" ${dis?"disabled":""} title="${dis?(p.points?"Not people, so not in the total":"No number yet"):""}"><span class="box">${ic("fa:check")}</span>${ic(p.icon)}<span>${esc(p.short)}</span></button>`}).join("")}
+function setSeg(id,v){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==String(v))))}
 const chartEl=$("#chart");let hoverI=null,geom=null;
-function series(k=S.period+1){const from=N-k;return charted.filter(p=>S.on.has(p.id)&&(S.mode==="each"||p.kind==="audience")).map(p=>{let v=p.hist.slice(from);if(S.mode==="each"&&S.scale==="pct"){const b=v.find(x=>x!=null&&x>0);v=v.map(x=>b&&x!=null?(x/b-1)*100:null)}return{p,v,m:p.meth.slice(from),from}})}
+function series(k=S.period+1){const from=N-k;return charted.filter(p=>S.on.has(p.id)&&(S.mode==="each"||p.kind==="audience")).map(p=>{let v=p.hist.slice(from),m=p.meth.slice(from);if(S.mode==="sum"){const f=v.findIndex(x=>x!=null);if(f>0){v=v.map((x,i)=>i<f?0:x);m=m.map((x,i)=>i<f?EST:x)}}if(S.mode==="each"&&S.scale==="pct"){const b=v.find(x=>x!=null&&x>0);v=v.map(x=>b&&x!=null?(x/b-1)*100:null)}return{p,v,m,from}})}
 function nice(lo,hi,n=5){if(lo===hi){hi=lo+1;lo=Math.max(0,lo-1)}const span=hi-lo,st0=span/n,mag=10**Math.floor(Math.log10(st0)),st=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=st0);const a=Math.floor(lo/st)*st,b=Math.ceil(hi/st)*st;const t=[];for(let x=a;x<=b+st/2;x+=st)t.push(+x.toFixed(6));return t}
 function drawChart(target=chartEl,opts={}){
  const k=opts.k||S.period+1;const ss=opts.ss||series(k);const w=target.clientWidth||800,h=target.clientHeight||400,narrow=w<560;
@@ -140,15 +141,16 @@ function drawChart(target=chartEl,opts={}){
  if(pct)g+=`<line x1="${Lm}" x2="${w-R}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--line-strong)"/>`;
  const step=Math.max(1,Math.ceil(k/(narrow?4:8)));
  for(let i=0;i<k;i+=step)g+=`<text x="${xs(i)}" y="${h-8}" text-anchor="middle">${day(W[fromI+i])}</text>`;
- let marks="",labs=[];
+ let marks="",labs=[];const est=Array.from({length:k},(_,i)=>ss.some(s=>s.m[i]===EST));
  if(stack){ss.forEach((s,j)=>{let i=0;while(i<k){if(!stack[i]){i++;continue}let e=i;while(e+1<k&&stack[e+1])e++;
    if(e===i){const x=xs(i);marks+=`<rect x="${x-7}" y="${ys(stack[i][j][1])}" width="14" height="${Math.max(0,ys(stack[i][j][0])-ys(stack[i][j][1]))}" fill="${s.p.color}" fill-opacity=".9"/>`}
-   else{const top=[],bot=[];for(let q=i;q<=e;q++){top.push(`${xs(q)},${ys(stack[q][j][1])}`);bot.unshift(`${xs(q)},${ys(stack[q][j][0])}`)}marks+=`<polygon points="${top.join(" ")} ${bot.join(" ")}" fill="${s.p.color}" fill-opacity=".85" stroke="var(--surface)" stroke-width="1"/>`}
+   else{let a=i;while(a<e){const f=est[a]||est[a+1];let b=a+1;while(b<e&&(est[b]||est[b+1])===f)b++;const top=[],bot=[];for(let q=a;q<=b;q++){top.push(`${xs(q)},${ys(stack[q][j][1])}`);bot.unshift(`${xs(q)},${ys(stack[q][j][0])}`)}marks+=`<polygon points="${top.join(" ")} ${bot.join(" ")}" fill="${s.p.color}" fill-opacity="${f?.4:.85}" stroke="var(--surface)" stroke-width="1"/>`;a=b}}
    i=e+1}
   const lastI=stack.map((r,i)=>r?i:-1).filter(i=>i>=0).pop();if(lastI!=null){const r=stack[lastI][j];if(r[1]-r[0]>0)labs.push({y:ys((r[0]+r[1])/2),t:s.p.short,c:s.p.color})}});
   const lastI=stack.map((r,i)=>r?i:-1).filter(i=>i>=0).pop();const top=stack[lastI][stack[lastI].length-1][1];marks+=`<circle cx="${xs(lastI)}" cy="${ys(top)}" r="5" fill="var(--ink)"/>`}
- else ss.forEach(s=>{let d="";s.v.forEach((v,i)=>{if(v==null)return;d+=(d&&s.v[i-1]!=null?"L":"M")+xs(i).toFixed(1)+","+ys(v).toFixed(1)});marks+=`<path d="${d}" fill="none" stroke="${s.p.color}" stroke-width="${opts.single?3:2.5}" stroke-linejoin="round"/>`;
-  const cnt=s.v.filter(v=>v!=null).length;s.v.forEach((v,i)=>{if(v!=null&&(cnt<=14||i===k-1||(s.v[i-1]==null&&s.v[i+1]==null)))marks+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===k-1?5:3.5}" fill="${s.p.color}" stroke="var(--surface)" stroke-width="1.5"/>`});
+ else ss.forEach(s=>{let d="",dd="";for(let i=1;i<k;i++){if(s.v[i]==null||s.v[i-1]==null)continue;const sg=`M${xs(i-1).toFixed(1)},${ys(s.v[i-1]).toFixed(1)}L${xs(i).toFixed(1)},${ys(s.v[i]).toFixed(1)}`;if(s.m[i]===EST||s.m[i-1]===EST)dd+=sg;else d+=sg}
+  const sw=opts.single?3:2.5;marks+=`<path d="${d}" fill="none" stroke="${s.p.color}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/><path d="${dd}" fill="none" stroke="${s.p.color}" stroke-width="${sw}" stroke-dasharray="5 5" stroke-linecap="round"/>`;
+  const cnt=s.v.filter((v,i)=>v!=null&&s.m[i]!==EST).length;s.v.forEach((v,i)=>{if(v!=null&&s.m[i]!==EST&&(cnt<=14||i===k-1||s.v[i-1]==null||s.m[i-1]===EST))marks+=`<circle cx="${xs(i)}" cy="${ys(v)}" r="${i===k-1?5:3.5}" fill="${s.p.color}" stroke="var(--surface)" stroke-width="1.5"/>`});
   const li=s.v.map((v,i)=>v!=null?i:-1).filter(i=>i>=0).pop();if(li!=null)labs.push({y:ys(s.v[li]),t:s.p.short+" "+tf(s.v[li]),c:s.p.color})});
  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<16)labs[i].y=labs[i-1].y+16;
  const lab=labs.map(l=>`<text class="lab" x="${w-R+10}" y="${l.y+4}" style="fill:${l.c}">${esc(narrow?l.t.split(" ")[0].slice(0,9):l.t)}</text>`).join("");
@@ -158,30 +160,30 @@ function drawChart(target=chartEl,opts={}){
 function chartTip(i,cx,cy){if(!geom)return;const {xs,k,fromI,ss,stack,tf}=geom;i=Math.max(0,Math.min(k-1,i));hoverI=i;const c=chartEl.querySelector(".cross");c.setAttribute("x1",xs(i));c.setAttribute("x2",xs(i));c.setAttribute("opacity",.6);
  const rows=ss.map(s=>({s,v:s.v[i],m:s.m[i]})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
  const tot=stack&&stack[i]?stack[i][stack[i].length-1][1]:null;
- const html=`<b>Week of ${day(W[fromI+i])}</b>${rows.length?rows.map(r=>`<div class="r" style="--c:${r.s.p.color}"><i></i><span>${esc(r.s.p.short)}</span><span>${tf(r.v)}</span></div>`).join(""):`<div>No numbers this week.</div>`}${tot!=null?`<div class="r tot"><i style="background:none"></i><span>All together</span><span>${fmt(tot)}</span></div>`:""}`;
+ const html=`<b>Week of ${day(W[fromI+i])}</b>${rows.length?rows.map(r=>`<div class="r" style="--c:${r.s.p.color}"><i></i><span>${esc(r.s.p.short)}</span><span>${r.m===EST?"≈ ":""}${tf(r.v)}</span></div>`).join(""):`<div>No numbers this week.</div>`}${tot!=null?`<div class="r tot"><i style="background:none"></i><span>Total</span><span>${rows.some(r=>r.m===EST)?"≈ ":""}${fmt(tot)}</span></div>`:""}${rows.some(r=>r.m===EST)?`<div style="opacity:.75">≈ estimate, not a checked number</div>`:""}`;
  if(cx==null){const b=chartEl.getBoundingClientRect();cx=b.left+xs(i);cy=b.top+40}
  showTip(html,cx,cy)}
 chartEl.addEventListener("pointermove",e=>{if(!geom)return;const b=chartEl.getBoundingClientRect();const i=Math.round((e.clientX-b.left-geom.xs(0))/(geom.xs(1)-geom.xs(0)||1));chartTip(i,e.clientX,e.clientY)});
 chartEl.addEventListener("pointerleave",()=>{hideTip();const c=chartEl.querySelector(".cross");if(c)c.setAttribute("opacity",0)});
 chartEl.addEventListener("keydown",e=>{if(!geom)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();chartTip((hoverI??geom.k-1)+(e.key==="ArrowRight"?1:-1))}if(e.key==="Escape")hideTip()});
 chartEl.addEventListener("blur",hideTip);
-const perName=()=>({4:"4 weeks",12:"12 weeks",26:"6 months",52:"a year"})[S.period];
+const perName=()=>({4:"4 weeks",13:"3 months",26:"6 months",52:"a year"})[S.period];
 function summary(){const ss=series();const k=S.period+1;if(!ss.length)return"";
  const pairs=ss.map(s=>{const idx=s.p.hist.slice(N-k).map((v,i)=>v!=null?i:-1).filter(i=>i>=0);return{s,a:idx.length>1?s.p.hist[N-k+idx[0]]:null,b:idx.length?s.p.hist[N-k+idx[idx.length-1]]:null}});
  if(pairs.every(x=>x.a==null))return `Weekly history started on ${dayY(toD(FIRST))}. The lines grow every Monday.`;
  if(S.mode==="sum"){const a=pairs.reduce((t,x)=>t+(x.a??x.b??0),0),b=pairs.reduce((t,x)=>t+(x.b??0),0);return `${fmt(b)} followers and members across ${ss.length} platform${ss.length>1?"s":""}, ${b>=a?"up":"down"} ${fmt(Math.abs(b-a))} in ${perName()}.`}
  const best=pairs.filter(x=>x.a!=null).map(x=>({...x,d:x.b-x.a,r:x.a?(x.b/x.a-1):null})).sort((x,y)=>(y.r??9)-(x.r??9))[0];
  return `Fastest climber over ${perName()}: ${best.s.p.short}, ${best.d>=0?"+":""}${fmt(best.d)}${best.r!=null?` (${(best.r*100).toFixed(1)}%)`:""}.`}
-function render(){setSeg("mode",S.mode);setSeg("scale",S.scale);setSeg("period",S.period);$("#scalegrp").hidden=S.mode==="sum";renderChips();
- $("#ctitle").textContent=S.mode==="sum"?"All platforms together":S.scale==="pct"?"Growth since the start of the period":"Followers and members per platform";
- const sm=summary();
- $("#csub").textContent=(S.mode==="sum"?"Stacked: one person can follow on several platforms, so this is reach, not people. ":"")+sm;
+function render(){setSeg("mode",S.mode);setSeg("scale",S.scale);setSeg("period",S.period);const tot=S.mode==="sum";document.querySelectorAll("#scale button").forEach(b=>b.disabled=tot);$("#scale").title=tot?"The total always shows numbers":"";renderChips();
+ $("#ctitle").textContent=tot?"Total reach across platforms":S.scale==="pct"?"Growth since the start of the period":"Followers and members per platform";
+ const sm=summary();const anyEst=series().some(s=>s.m.some(x=>x===EST));
+ $("#csub").textContent=(tot?"Stacked: one person can follow on several platforms, so this is reach, not people. ":"")+sm+(anyEst?(tot?" Paler parts are estimates.":" Dashed parts are estimates."):"");
  drawChart();chartEl.setAttribute("aria-label",$("#ctitle").textContent+". "+sm)}
 new ResizeObserver(()=>render()).observe(chartEl);
 $("#mode").onclick=e=>{const b=e.target.closest("button");if(b){S.mode=b.dataset.v;render()}};
 $("#scale").onclick=e=>{const b=e.target.closest("button");if(b){S.scale=b.dataset.v;render()}};
 $("#period").onclick=e=>{const b=e.target.closest("button");if(b){S.period=+b.dataset.v;render()}};
-chipsEl.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.all)charted.forEach(p=>S.on.add(p.id));else if(b.dataset.none)S.on.clear();else{const id=b.dataset.p;S.on.has(id)?S.on.delete(id):S.on.add(id)}render()};
+$(".chips").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.all)charted.forEach(p=>S.on.add(p.id));else if(b.dataset.none)S.on.clear();else{const id=b.dataset.p;S.on.has(id)?S.on.delete(id):S.on.add(id)}render()};
 
 /* ---------- platform details ---------- */
 const dlg=$("#detail");
@@ -192,7 +194,7 @@ function openDetail(id){const p=byId[id];const [st]=status(p);const ex=p.extra&&
  <dl class="facts"><dt>Flight</dt><dd>${p.code}</dd><dt>Status</dt><dd>${st}</dd><dt>Checked</dt><dd>${p.day?dayY(toD(p.day)):"Not yet"}</dd><dt>How</dt><dd>${p.how==="API"?"Read by the Worker through a public API, every Monday":"Read from the page in the browser, every Monday"}</dd><dt>Source</dt><dd>${esc(p.src)}</dd>${ex?`<dt>Also</dt><dd>${esc(ex)}</dd>`:""}${p.note?`<dt>Note</dt><dd>${esc(p.note)}</dd>`:""}</dl>
  <div class="actions">${p.url?`<a class="eu-btn eu-btn--primary" href="${esc(p.url)}" target="_blank" rel="noopener">${ic("ln:externalLink")}Open ${esc(p.short)}</a>`:""}${p.points?`<button class="eu-btn" data-show="${p.id}">${ic("fa:chartLine")}Show in flight paths</button>`:""}</div>`;
  dlg.showModal();
- if(p.points){const el=$("#dchart");const k=p.id==="podcast"?53:13;const ss=[{p,v:p.hist.slice(-k),m:p.meth.slice(-k),from:N-k}];requestAnimationFrame(()=>{drawChart(el,{single:true,ss,k});el.onpointermove=e=>{const b=el.getBoundingClientRect();const Lm=b.width<560?44:58,R=b.width<560?64:120;const i=Math.max(0,Math.min(k-1,Math.round((e.clientX-b.left-Lm)/((b.width-Lm-R)/(k-1)))));const v=ss[0].v[i];showTip(`<b>Week of ${day(W[N-k+i])}</b><div>${v==null?"No number this week":fmt(v)+" "+esc(p.unit)}</div>${v!=null?`<div style="opacity:.75">${methodName[ss[0].m[i]]||"checked"}</div>`:""}`,e.clientX,e.clientY)};el.onpointerleave=hideTip})}}
+ if(p.points){const el=$("#dchart");const k=53;const ss=[{p,v:p.hist.slice(-k),m:p.meth.slice(-k),from:N-k}];requestAnimationFrame(()=>{drawChart(el,{single:true,ss,k});el.onpointermove=e=>{const b=el.getBoundingClientRect();const Lm=b.width<560?44:58,R=b.width<560?64:120;const i=Math.max(0,Math.min(k-1,Math.round((e.clientX-b.left-Lm)/((b.width-Lm-R)/(k-1)))));const v=ss[0].v[i];showTip(`<b>Week of ${day(W[N-k+i])}</b><div>${v==null?"No number this week":fmt(v)+" "+esc(p.unit)}</div>${v!=null?`<div style="opacity:.75">${methodName[ss[0].m[i]]||"checked"}</div>`:""}`,e.clientX,e.clientY)};el.onpointerleave=hideTip})}}
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]")){dlg.close();hideTip()}const s=e.target.closest("[data-show]");if(s){S.on.add(s.dataset.show);S.mode="each";dlg.close();render();$("#paths").scrollIntoView({behavior:calm?"auto":"smooth"})}});
 $("#rows").onclick=e=>{const b=e.target.closest(".brow");if(b)openDetail(b.dataset.p)};
 
@@ -225,13 +227,17 @@ setText("#st-in-k",`Introduction${introsMonth===1?"":"s"} in ${toD(LAST).toLocal
 setText("#st-7-k",val("forum_signups_7d")===1?"New member in the last 7 days":"New members in the last 7 days");
 $("#hello").innerHTML=HELLO.map(([t,sl,id,d,r,user,av])=>`<li class="withav"><span class="av" aria-hidden="true" data-l="${esc((user||t).trim().charAt(0).toUpperCase())}">${av&&/^https:\/\//.test(av)?`<img src="${esc(av)}" alt="" width="44" height="44" loading="lazy" decoding="async">`:""}</span><a href="${T(sl,id)}" target="_blank" rel="noopener">${esc(t)}</a><span class="meta">${user?`@${esc(user)}, `:""}${r-1} welcome repl${r-1===1?"y":"ies"}</span><span class="side"><b>${short(d)}</b>arrived</span></li>`).join("");
 document.querySelectorAll("#hello .av img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));
-const SOC=[["NationStates","fa:flag",/nationstates/],["Reddit","ln:reddit",/reddit/],["Discord","ln:discord",/discord/],["Patreon","fab:patreon",/patreon/],["Bluesky","fab:bluesky",/bsky/],["Mastodon","ln:mastodon",/mastodon|mstdn/],["X","ln:twitterX",/^(x\.com|t\.co|twitter\.com|mobile\.twitter\.com)$/],["Instagram","ln:instagram",/instagram/],["Threads","fab:threads",/threads\.(net|com)/],["Spotify","ln:spotify",/spotify/]];
+const SOC=[["Email","fa:envelope",/android\.gm$|^mail\.|webmail|outlook\.(live|office)/,0],["Search engines","fa:magnifyingGlass",/(^|\.)(google|bing|duckduckgo|brave|qwant|yandex|ecosia|yahoo|startpage|baidu|kagi|naver)\.|googlequicksearchbox/,0],["NationStates","fa:flag",/nationstates/,1],["Reddit","ln:reddit",/reddit/,1],["Discord","ln:discord",/discord/,1],["Facebook","fab:facebook",/facebook|(^|\.)fb\.(com|me)/,0],["Patreon","fab:patreon",/patreon/,1],["Bluesky","fab:bluesky",/bsky/,1],["Mastodon","ln:mastodon",/mastodon|mstdn/,1],["X","ln:twitterX",/^(x\.com|t\.co|twitter\.com|mobile\.twitter\.com)$/,1],["Instagram","ln:instagram",/instagram/,1],["Threads","fab:threads",/threads\.(net|com)/,1],["Spotify","ln:spotify",/spotify/,1],["Eurth's own sites","fa:earthEurope",/(^|\.)eurth\.org$/,1],["Old Europans links","fa:link",/europans/,1]];
 const REF=D.referrals||{rows:[]};
-const routes=SOC.map(([n,i,re])=>{const rs=REF.rows.filter(r=>re.test(r[0]));return[n,i,rs.reduce((a,r)=>a+r[2],0),rs.map(r=>`${r[0]} ${r[2]}`).join(", ")]});
-const got=routes.filter(r=>r[2]>0).sort((a,b)=>b[2]-a[2]),none=routes.filter(r=>!r[2]).map(r=>r[0]);
-const rmax=Math.max(1,...got.map(r=>r[2]));const rtot=got.reduce((a,r)=>a+r[2],0);
-setText("#routes-lead",REF.day?`${fmt(rtot)} visits to the forum from Eurth's own platforms. From the forum's referrals report of ${dayY(toD(REF.day))}.`:"Waiting for the first referrals report.");
-$("#routes").innerHTML=got.map(([n,i,v,t])=>`<div class="route" title="${esc(t)}"><span>${ic(i)}${n}</span><div style="width:${Math.max(1.5,v/rmax*100)}%"></div><b>${v}</b></div>`).join("")+(none.length&&REF.day?`<p class="routenote">${ic("fa:circleInfo")}<span>No visits came from ${none.slice(0,-1).join(", ")}${none.length>1?" or ":""}${none[none.length-1]}. Apps such as Discord often hide where a visit came from, so those visits count as direct visits.</span></p>`:"");
+const routeOf=h=>SOC.findIndex(g=>g[2].test(h));
+const routes=SOC.map(([n,i,,own],gi)=>{const rs=REF.rows.filter(r=>routeOf(r[0])===gi);return{n,i,own,v:rs.reduce((a,r)=>a+r[2],0),t:rs.map(r=>`${r[0]} ${r[2]}`).join(", ")}});
+const otherV=REF.rows.filter(r=>routeOf(r[0])<0).reduce((a,r)=>a+r[2],0);
+if(otherV)routes.push({n:"Other sites",i:"fa:ellipsis",own:0,v:otherV,t:"Smaller sites, a few visits each"});
+const got=routes.filter(r=>r.v>0).sort((a,b)=>b.v-a.v);
+const none=routes.filter(r=>r.own&&!r.v&&!/sites|links/.test(r.n)).map(r=>r.n);
+const rmax=Math.max(1,...got.map(r=>r.v));const rtot=got.reduce((a,r)=>a+r.v,0);const rown=got.filter(r=>r.own).reduce((a,r)=>a+r.v,0);
+setText("#routes-lead",REF.day?`${fmt(rtot)} visits to the forum by where they came from; ${fmt(rown)} came through Eurth's own platforms and sites. From the forum's referrals report of ${dayY(toD(REF.day))}.`:"Waiting for the first referrals report.");
+$("#routes").innerHTML=(got.length?`<p class="routekey"><span><i></i>Eurth's own platforms and sites</span><span><i class="o"></i>Search, email and other sites</span></p>`:"")+got.map(r=>`<div class="route${r.own?" own":""}" title="${esc(r.t)}"><span>${ic(r.i)}${esc(r.n)}</span><div style="width:${Math.max(1.5,r.v/rmax*100)}%"></div><b>${fmt(r.v)}</b></div>`).join("")+(none.length&&REF.day?`<p class="routenote">${ic("fa:circleInfo")}<span>No visits came from ${none.slice(0,-1).join(", ")}${none.length>1?" or ":""}${none[none.length-1]}. Apps such as Discord often hide where a visit came from, so those visits count as direct visits.</span></p>`:"");
 
 /* ---------- report ---------- */
 const plat=(id,word)=>{const p=byId[id];return p.value==null?null:`${fmt(p.value)} ${word}`};
@@ -276,6 +282,29 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
  else if(a==="csv")save(`eurth-board-${S.period}w.csv`,csv());
  else if(a==="svg")save("eurth-board-flight-paths.svg",svgOut());
  else if(a==="png"){const s=svgOut();const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=2400;c.height=1260;c.getContext("2d").drawImage(img,0,0,2400,1260);c.toBlob(bl=>bl?save("eurth-board-flight-paths.png",bl):toast("That picture couldn't be made here."),"image/png")};img.onerror=()=>toast("That picture couldn't be made here.");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}});
+
+/* ---------- header: Tools menu and Deluminator (as @eurth/style) ---------- */
+const withRef=u=>{try{const x=new URL(u);if(x.protocol!=="https:")return u;x.searchParams.set("ref","board.eurth.org");return x.toString()}catch(e){return u}};
+const TL=D.tools||[];const hub=TL.find(t=>t.kind==="hub");
+if(TL.length)$("#toolslist").innerHTML=TL.filter(t=>t.kind==="tool").concat(hub?[{...hub,name:"All tools"}]:[]).map(t=>`<li><a href="${esc(withRef(t.url))}">${esc(t.name)}<span>${esc(t.pitch||"")}</span></a></li>`).join("");
+const menu=$("#toolsmenu");
+document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus()}});
+const DLM=__DELUM__;const root=document.documentElement,sysDark=matchMedia("(prefers-color-scheme: dark)");
+const themeName={auto:"Auto: light or dark, as your device is set",light:"Light, for this visit",dark:"Dark, for this visit"};
+let theme="auto";const delum=$("#delum");
+const isDark=()=>theme==="auto"?sysDark.matches:theme==="dark";
+const nextTheme=()=>{const dev=sysDark.matches?"dark":"light";return theme==="auto"?(dev==="dark"?"light":"dark"):theme===dev?"auto":dev};
+function drawDelum(){const icon=theme==="auto"?"auto":isDark()?"moon":"sun";delum.innerHTML=calm?ic(icon==="auto"?"fa:circleHalfStroke":icon==="moon"?"fa:moon":"fa:sun"):DLM[icon];const l=`${themeName[theme]}. Click for ${nextTheme()}.`;delum.setAttribute("aria-label","Theme: "+l);delum.title=l}
+const paintTheme=d=>{root.dataset.theme=d?"dark":"light"};
+delum.addEventListener("click",e=>{theme=nextTheme();if(theme==="auto")toast(themeName.auto+".");const goal=isDark(),now=root.dataset.theme?root.dataset.theme==="dark":sysDark.matches;drawDelum();if(goal===now){paintTheme(goal);return}
+ if(!document.startViewTransition||calm){paintTheme(goal);render();return}
+ const r=delum.getBoundingClientRect(),x=e.clientX||r.left+r.width/2,y=e.clientY||r.top+r.height/2;
+ root.style.setProperty("--vt-x",x+"px");root.style.setProperty("--vt-y",y+"px");root.style.setProperty("--vt-r",Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+"px");
+ root.classList.add(goal?"eu-vt-shrink":"eu-vt-grow");const t=document.startViewTransition(()=>paintTheme(goal));t.finished.finally(()=>root.classList.remove("eu-vt-grow","eu-vt-shrink"))});
+delum.addEventListener("pointerenter",drawDelum);
+sysDark.addEventListener("change",()=>{if(theme==="auto"){root.removeAttribute("data-theme");drawDelum()}});
+drawDelum();
 
 /* ---------- pinned header, progress, current section ---------- */
 const hdr=$(".eu-header"),topbar=$(".eu-topbar"),mast=$(".eu-masthead");
