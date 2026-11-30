@@ -134,11 +134,13 @@ const readers = {
     ];
   },
   async iiwiki() {
-    // Eurth's articles on IIWiki: the pages in Category:Eurth, and how many joined it in the
+    // Eurth on IIWiki: everything in Category:Eurth, and how many joined it in the
     // last 30 days. IIWiki sits behind a Cloudflare check that can refuse servers; when it
     // does, the browser check-in reads the numbers instead.
     const d = await getJSON(`${IIWIKI}?action=query&prop=categoryinfo&titles=Category:Eurth&format=json&formatversion=2`);
-    const pages = d.query?.pages?.[0]?.categoryinfo?.pages;
+    // size counts everything in the category (pages, files and subcategories), as
+    // {{PAGESINCATEGORY:Eurth}} on Template:Eurth_topics does.
+    const pages = d.query?.pages?.[0]?.categoryinfo?.size;
     const since = new Date(Date.now() - 30 * 864e5).toISOString();
     const added = await iiwikiMembers(since);
     return [
@@ -159,7 +161,7 @@ async function iiwikiMembers(since) {
   const out = [];
   let cont = '';
   for (let i = 0; i < 40; i++) {
-    const d = await getJSON(`${IIWIKI}?action=query&list=categorymembers&cmtitle=Category:Eurth&cmnamespace=0&cmprop=title|timestamp&cmsort=timestamp&cmdir=desc&cmlimit=500&format=json&formatversion=2${since ? `&cmend=${since}` : ''}${cont}`);
+    const d = await getJSON(`${IIWIKI}?action=query&list=categorymembers&cmtitle=Category:Eurth&cmprop=title|timestamp&cmsort=timestamp&cmdir=desc&cmlimit=500&format=json&formatversion=2${since ? `&cmend=${since}` : ''}${cont}`);
     out.push(...(d.query?.categorymembers || []));
     if (!d.continue?.cmcontinue) break;
     cont = `&cmcontinue=${encodeURIComponent(d.continue.cmcontinue)}`;
@@ -306,12 +308,6 @@ export default {
       const key = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       if (!env.COLLECT_KEY || key !== env.COLLECT_KEY) return json({ error: 'Not allowed' }, 401);
       if (url.searchParams.get('backfill') === 'iiwiki') return json(await backfillIiwiki(env));
-      if (url.searchParams.get('peek') === 'iiwiki') {
-        const info = await getJSON(`${IIWIKI}?action=query&prop=categoryinfo&titles=Category:Eurth&format=json&formatversion=2`);
-        const tpl = await getJSON(`${IIWIKI}?action=parse&page=Template:Eurth_topics&prop=wikitext&format=json&formatversion=2`);
-        const w = tpl.parse?.wikitext || '';
-        return json({ info: info.query?.pages?.[0]?.categoryinfo, counting: w.split('\n').filter((l) => /PAGESIN|NUMBERIN|articles|count/i.test(l)).slice(0, 20) });
-      }
       return json(await collect(env, 'manual'));
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Use GET' }, 405);

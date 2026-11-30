@@ -2750,7 +2750,7 @@ const P=[
  {id:"instagram",metric:"instagram_followers",code:"IG 090",name:"Instagram",short:"Instagram",icon:"ln:instagram",unit:"followers",kind:"audience",how:"Browser",url:"https://www.instagram.com/eurth_rp/",handle:"@eurth_rp",color:"#c13584",note:"Instagram shows numbers only to signed-in visitors, so the weekly browser check-in reads them."},
  {id:"threads",metric:"threads_followers",code:"TH 100",name:"Threads",short:"Threads",icon:"fab:threads",unit:"followers",kind:"audience",how:"Browser",url:"https://www.threads.com/@eurth_rp",handle:"@eurth_rp",color:"#555",note:"Threads shows numbers only to signed-in visitors, so the weekly browser check-in reads them."}
 ,
- {id:"iiwiki",metric:"iiwiki_articles",code:"WK 110",name:"IIWiki",short:"IIWiki",icon:"fa:bookAtlas",unit:"Eurth articles",kind:"output",how:"API",url:"https://iiwiki.com/w/Category:Eurth",handle:"Category:Eurth",color:"#8a6d3b",extra:()=>val("iiwiki_new_30d")!=null?`${fmt(val("iiwiki_new_30d"))} added in the last 30 days`:null,note:"Counts the pages in Category:Eurth. History before 30 November 2026 is estimated from the dates pages joined the category."}
+ {id:"iiwiki",metric:"iiwiki_articles",code:"WK 110",name:"IIWiki",short:"IIWiki",icon:"fa:bookAtlas",unit:"Eurth pages",kind:"output",how:"API",url:"https://iiwiki.com/w/Template:Eurth_topics",handle:"Category:Eurth",color:"#8a6d3b",extra:()=>val("iiwiki_new_30d")!=null?`${fmt(val("iiwiki_new_30d"))} added in the last 30 days`:null,note:"Counts everything in Category:Eurth (articles, maps and other files, subcategories), as the Eurth topics template on IIWiki does. History before 30 November 2026 is estimated from the dates pages joined the category."}
 ];
 for(const p of P){const l=L[p.metric];p.value=l?.value??null;p.day=l?.day||null;p.method=l?.method||null;p.src=l?.source||"Waiting for the first check-in";const w=weekly(p.metric);p.hist=w.v;p.meth=w.m;p.points=w.v.filter(x=>x!=null).length}
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
@@ -2951,7 +2951,7 @@ $("#routes").innerHTML=(got.length?`<p class="routekey"><span><i></i>Eurth's own
 
 /* ---------- report ---------- */
 const plat=(id,word)=>{const p=byId[id];return p.value==null?null:`${fmt(p.value)} ${word}`};
-const elsewhere=[plat("ns","nations in the Eurth region on NationStates"),plat("discord","members on Discord"),plat("x","followers on X"),plat("patreon","members on Patreon"),plat("reddit","on Reddit"),plat("bluesky","on Bluesky"),plat("instagram","on Instagram"),plat("mastodon","on Mastodon"),plat("threads","on Threads"),plat("iiwiki","Eurth articles on IIWiki")].filter(Boolean);
+const elsewhere=[plat("ns","nations in the Eurth region on NationStates"),plat("discord","members on Discord"),plat("x","followers on X"),plat("patreon","members on Patreon"),plat("reddit","on Reddit"),plat("bluesky","on Bluesky"),plat("instagram","on Instagram"),plat("mastodon","on Mastodon"),plat("threads","on Threads"),plat("iiwiki","Eurth pages on IIWiki")].filter(Boolean);
 const hot0=(D.hot||[])[0];
 const R={title:`Eurth manifest, week ${isoWeek(END)} (${dayY(END)})`,lines:[
  members!=null&&`The Eurth forum has ${fmt(members)} members: ${fmt(val("forum_signups_30d"))} joined in the last 30 days, ${fmt(val("forum_signups_7d"))} this week.`,
