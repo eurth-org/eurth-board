@@ -1,4 +1,4 @@
-// Eurth Board: one Worker serves the page and the API, and collects the numbers every Monday.
+// Community Board (board.eurth.org): one Worker serves the page and the API, and collects the numbers every Monday.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "eurth-board",
@@ -16,7 +16,7 @@
   // The page, the mark and the images are built into the Worker (npm run build, npm run images).
   "rules": [
     { "type": "Text", "globs": ["**/*.html", "**/*.svg"], "fallthrough": true },
-    { "type": "Data", "globs": ["**/*.png"], "fallthrough": true }
+    { "type": "Data", "globs": ["**/*.png", "**/*.ico"], "fallthrough": true }
   ],
   "observability": { "enabled": true }
   // Secrets, set with "wrangler secret put": COLLECT_KEY, DISCORD_GUILD_ID, DISCORD_BOT_TOKEN.

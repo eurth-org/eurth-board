@@ -1,4 +1,4 @@
-# Eurth Board
+# Community Board
 
 **https://board.eurth.org**: the Eurth community's numbers, every week, on an airport-style board.
 

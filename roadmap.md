@@ -1,12 +1,12 @@
 # Roadmap
 
-Eurth Board (board.eurth.org) shows the Eurth community's numbers every week, on an airport-style board. How it works is in the [README](README.md).
+Community Board (board.eurth.org) shows the Eurth community's numbers every week, on an airport-style board. How it works is in the [README](README.md).
 
 Three parts: what comes next, what each release added (newest first), and what's not planned. Points from Stijn's reviews are in the [feedback log](docs/feedback-log.md).
 
 ## Next
 
-- **Delete the old Worker `eurth-heartbeat`:** Eurth Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
+- **Delete the old Worker `eurth-heartbeat`:** Community Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
 - **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
 - **Discord through the Eurth bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Until then Discord often refuses Cloudflare's servers, and the browser check-in reads the number.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
@@ -19,6 +19,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
 
+- **Community Board** (11:25): the board's name, back to the one Stijn prefers, in the name's line, the page title, the search and sharing tags, the sharing card and the home-screen name.
 - **Manifest** (11:06): the weekly summary is now the Manifest, with the clipboard-list icon, and speaks of a manifest. Links to `#report` still arrive there.
 - **line-md icons that you see drawing** (11:06): as `@eurth/style` draws them, when they come into view and when pointed at or focused; a still drawing for reduced motion. Ticking a platform draws its tick; copy buttons turn the clipboard into a checked one.
 - **A two-colour icon** (11:06): the figure in near-black straight on the yellow square. The same icon as favicon, Apple touch icon and Android icons, with a web manifest.
@@ -27,7 +28,7 @@ The board went live at board.eurth.org, with real numbers from the first check-i
 - **Neat chart filters** (11:00): joined pills for Platform or Total, numbers or % change, and 4w, 3mo, 6mo or 1y; platforms as checkboxes. The chart opens on a year.
 - **The style guide's header** (11:00): the Tools menu, with only the tools whose door has opened (the Worker checks, not the visitor's clock), and the Deluminator. Forums, Map, News and Status live in the footer bar.
 - **The icon and the sharing card** (10:27, 10:29): three people on a yellow tile instead of a landing plane; the card shows an anonymous growth chart and the address in an eurth-blue pill.
-- **Eurth Board** (10:22): one Cloudflare Worker serves the page and the API and reads the public numbers every Monday into D1; a weekly browser check-in adds what servers can't read. Passengers, Arrivals, Flight paths, Boarding, Passport control and the weekly summary, with copy, share and download.
+- **The board** (10:22): one Cloudflare Worker serves the page and the API and reads the public numbers every Monday into D1; a weekly browser check-in adds what servers can't read. Passengers, Arrivals, Flight paths, Boarding, Passport control and the weekly summary, with copy, share and download.
 
 ## Not planned
 

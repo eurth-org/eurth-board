@@ -74,7 +74,7 @@ if (process.argv.includes('--mock')) {
   const data = from && !from.startsWith('-') ? read(from) : await (await fetch('https://board.eurth.org/api/board')).text();
   const head = out.slice(out.indexOf('<style>'), out.indexOf('</head>'));
   const body = out.slice(out.indexOf('<body>') + 6, out.indexOf('</body>'));
-  const mock = `<title>Eurth Board</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${head}${body}`
+  const mock = `<title>Community Board</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n${head}${body}`
     .replace('/*__BOARD_DATA__*/null', () => data.replace(/</g, '\\u003c'));
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(root, 'dist/mock.html'), mock);

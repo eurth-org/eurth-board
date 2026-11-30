@@ -1,7 +1,7 @@
 {
   "name": "eurth-board",
   "private": true,
-  "description": "Eurth Board (board.eurth.org): the Eurth community's numbers, every week.",
+  "description": "Community Board (board.eurth.org): the Eurth community's numbers, every week.",
   "type": "module",
   "scripts": {
     "build": "node tools/build.mjs",

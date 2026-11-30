@@ -33,7 +33,7 @@ p{font-size:42px;font-weight:600;line-height:1.1;text-wrap:balance}
 .pill{align-self:flex-start;margin-top:10px;background:#2698d4;color:#fff;font-size:36px;font-weight:700;padding:12px 30px;border-radius:999px;border:4px solid #fff}
 .chart{background:#fff;border-radius:22px;box-shadow:0 0 10px rgba(0,0,0,.2);padding:20px;display:grid;place-items:center}
 </style></head><body>
-<div class="l">${sized(132)}<h1>Eurth Board</h1><p>The community's numbers, every week.</p><span class="pill">board.eurth.org</span></div>
+<div class="l">${sized(132)}<h1>Community Board</h1><p>Eurth's numbers, every week.</p><span class="pill">board.eurth.org</span></div>
 <div class="chart">${chart}</div>
 </body></html>`;
 
@@ -51,5 +51,24 @@ for (const s of [192, 512]) {
   await p3.setContent(`<body style="margin:0;background:#ffd100;display:grid;place-items:center;height:${s}px">${sized(Math.round(s * 0.8)).replace('rx="14"', 'rx="0"')}</body>`);
   await p3.screenshot({ path: path.join(root, `src/icon-${s}.png`) });
 }
+// Favicons: the rounded icon on a clear background, as PNGs and one .ico holding 16, 32 and 48.
+const fav = {};
+for (const s of [16, 32, 48, 180]) {
+  const p4 = await browser.newPage({ viewport: { width: s, height: s } });
+  await p4.setContent(`<body style="margin:0;background:transparent">${sized(s)}</body>`);
+  fav[s] = await p4.screenshot({ omitBackground: true });
+}
+fs.writeFileSync(path.join(root, 'src/favicon-32.png'), fav[32]);
+const sizes = [16, 32, 48];
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
+let at = head.length;
+sizes.forEach((s, i) => {
+  const o = 6 + 16 * i;
+  head.writeUInt8(s, o); head.writeUInt8(s, o + 1); head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6);
+  head.writeUInt32LE(fav[s].length, o + 8); head.writeUInt32LE(at, o + 12);
+  at += fav[s].length;
+});
+fs.writeFileSync(path.join(root, 'src/favicon.ico'), Buffer.concat([head, ...sizes.map((s) => fav[s])]));
 await browser.close();
-console.log('src/og.png, src/apple-touch-icon.png, src/icon-192.png and src/icon-512.png written');
+console.log('src/og.png, src/apple-touch-icon.png, src/icon-192.png, src/icon-512.png, src/favicon-32.png and src/favicon.ico written');

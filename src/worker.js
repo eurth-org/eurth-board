@@ -1,4 +1,4 @@
-// Eurth Board (board.eurth.org): the community's numbers, every week.
+// Community Board (board.eurth.org): the community's numbers, every week.
 // Every Monday the cron reads the public APIs and saves one row per metric per day in D1.
 // Numbers that need a signed-in browser (Instagram, Threads, X, Patreon, the podcast, and
 // Reddit and Discord when they refuse the Worker) are written into D1 by the weekly browser
@@ -18,6 +18,8 @@ import OG from './og.png';
 import TOUCH from './apple-touch-icon.png';
 import ICON192 from './icon-192.png';
 import ICON512 from './icon-512.png';
+import FAV32 from './favicon-32.png';
+import FAVICO from './favicon.ico';
 import TOOLS from './tools.json';
 
 const UA = 'eurth-board/1.0 (+https://board.eurth.org)';
@@ -263,13 +265,15 @@ export default {
     if (url.pathname === '/' || url.pathname === '/index.html') return page(await cached('board', ctx, () => buildBoard(env)), request.method === 'HEAD');
     if (url.pathname === '/api/board') return json(await cached('board', ctx, () => buildBoard(env)));
     const file = (body, type) => new Response(body, { headers: { 'content-type': type, 'cache-control': 'public, max-age=86400' } });
-    if (url.pathname === '/icon.svg' || url.pathname === '/favicon.ico') return file(ICON, 'image/svg+xml');
+    if (url.pathname === '/icon.svg') return file(ICON, 'image/svg+xml');
+    if (url.pathname === '/favicon.ico') return file(FAVICO, 'image/x-icon');
+    if (url.pathname === '/favicon-32.png') return file(FAV32, 'image/png');
     if (url.pathname === '/og.png') return file(OG, 'image/png');
     if (url.pathname === '/apple-touch-icon.png') return file(TOUCH, 'image/png');
     if (url.pathname === '/icon-192.png') return file(ICON192, 'image/png');
     if (url.pathname === '/icon-512.png') return file(ICON512, 'image/png');
     if (url.pathname === '/manifest.webmanifest') return file(JSON.stringify({
-      name: 'Eurth Board', short_name: 'Board', description: "The Eurth community's numbers, every week.",
+      name: 'Community Board by Eurth', short_name: 'Community Board', description: "The Eurth community's numbers, every week.",
       start_url: '/', scope: '/', display: 'standalone', background_color: '#ffd100', theme_color: '#ffd100',
       icons: [
         { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },

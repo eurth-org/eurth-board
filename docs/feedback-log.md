@@ -32,3 +32,4 @@ Every point from Stijn's reviews, and the release that did it. The releases them
 | 26 | line-md's animated icons, seen in use | 30 Nov, 11:06 |
 | 27 | A two-colour icon: the figure in black on yellow, no blue dot; the same icon as favicon and on Apple and Android | 30 Nov, 11:06 |
 | 28 | The usual `roadmap.md` | 30 Nov, 11:15 (with this log) |
+| 29 | The name "Community Board", with everything that depends on it (SEO, sharing card, home screen) | 30 Nov, 11:25 |
