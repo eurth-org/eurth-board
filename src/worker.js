@@ -24,7 +24,7 @@ import TOOLS from './tools.json';
 
 const UA = 'eurth-board/1.0 (+https://board.eurth.org)';
 const FORUM = 'https://eurth.org';
-const IIWIKI = 'https://iiwiki.com/w/api.php';
+const IIWIKI = 'https://iiwiki.com/api.php'; // articles live at /w/<title>
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data, null, 2), {
