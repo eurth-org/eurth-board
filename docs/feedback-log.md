@@ -38,3 +38,4 @@ Every point from Stijn's reviews, and the release that did it. The releases them
 | 32 | NationStates history from the count sheet in Google Drive | 30 Nov, 12:15 |
 | 33 | Forum history from the forum's custom reports | 30 Nov, 13:55 (from the report's CSV; the connector's Data Explorer tools are switched on for next time) |
 | 34 | Europa is Eurth's own history: count it | 30 Nov, 12:30 (NationStates back to 2003) |
+| 35 | IIWiki milestones (2,600 on 16 Jan, 2,801 on 16 Jul, 2,900 on 22 Oct 2026) in the history, with the pace | 30 Nov, 14:05 |
