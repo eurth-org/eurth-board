@@ -1,0 +1,50 @@
+# Eurth Board
+
+**https://board.eurth.org**: the Eurth community's numbers, every week, on an airport-style board.
+
+- **Passengers:** forum members, active writers, posts, people online and likes.
+- **Arrivals:** a split-flap board with one row per Eurth platform (forum, NationStates, Discord, Reddit, the Eurth Deep Dive podcast, Patreon, Bluesky, Mastodon, X, Instagram, Threads). You can sort it and click a row for details.
+- **Flight paths:** weekly history per platform or all together, as numbers or % change, with CSV, PNG and SVG downloads.
+- **Boarding:** roleplays by RP status ([Types of RP on Eurth](https://eurth.org/t/types-of-rp-on-eurth/18098)) and this week's busiest threads.
+- **Passport control:** new members, the latest introductions and visits from Eurth's own platforms.
+- **Flight report:** a weekly summary to paste on the forum or Discord.
+
+## How it works
+
+One Cloudflare Worker (`eurth-board`) does three jobs:
+
+1. **Every Monday at 05:44 UTC** it reads the public numbers: eurth.org (`about.json`, the members directory and the RP tags), NationStates, Bluesky and Mastodon. It also tries Discord and Reddit. It saves one row per metric per day in D1. A read that fails saves nothing, never a guess.
+2. **It serves the page.** It builds this moment's data into `src/index.html`. The forum lists are cached for 15 minutes.
+3. **It serves the API:** `/api/board`, `/api/latest`, `/api/history?metric=a,b&weeks=52`, `/api/metrics` and `/api/runs`. `POST /api/collect` with `Authorization: Bearer <COLLECT_KEY>` runs a collection now.
+
+Some platforms refuse servers or show numbers only to signed-in visitors: Instagram, Threads, X, Patreon, the podcast, Reddit, and Discord without the bot token. For these, a weekly Claude scheduled task ("Eurth board weekly browser check-in", Mondays at 08:13 Brussels time) reads them in the browser on the Mac mini and writes them into D1. It also reads the forum's "Top referrers by browser pageviews" report.
+
+## Data
+
+D1 database `eurth-heartbeat` (`a90cf09a-67c4-44ef-9904-1f21f311efc8`), first used on 30 November 2026. See `schema.sql`.
+
+- `snapshots(day, metric, value, method, source, checked_at, note)`: `method` is `api`, `browser` or `derived`. The podcast's weekly history back to September 2024 is derived from its episode release dates.
+- `metrics`: the 28 metrics and what they mean.
+- `referrals`: the forum's referrals report, per day.
+- `runs`: each collection and its errors.
+
+## Secrets (`wrangler secret put`)
+
+- `COLLECT_KEY`: for `POST /api/collect`.
+- `DISCORD_GUILD_ID`: set to 274678876242837505.
+- `DISCORD_BOT_TOKEN`: not set yet. Without it, Discord usually refuses Cloudflare's servers and the browser check-in reads the number instead.
+
+## Develop
+
+```sh
+npm install
+npm run build          # page/ -> src/index.html (stylesheet, icons, fonts built in)
+npm run images         # page/icon.svg -> src/og.png, src/apple-touch-icon.png
+npx wrangler dev       # local
+```
+
+Every push to `main` deploys through `.github/workflows/deploy.yml`, with the organisation secret `CLOUDFLARE_API_TOKEN`.
+
+The page follows [@eurth/style](https://style.eurth.org): the shared header and footer, tokens and stylesheet, Font Awesome Free and line-md icons, and no requests to other addresses from the visitor's browser (only the members' avatars come from eurth.org).
+
+Made with love by [Orioni](https://eurth.org/u/orioni) for [Eurth](https://eurth.org).
