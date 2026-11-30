@@ -10,7 +10,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
 - **Discord through the Eurth bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Until then Discord often refuses Cloudflare's servers, and the browser check-in reads the number.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
-- **Forum history from the Data Explorer:** members and active writers per week, from the forum's own reports, to replace the estimate. The query is ready in `docs/forum-history.sql`: run it in the Data Explorer and attach the CSV, or switch on the Data Explorer tools for the Eurth.org connector (eurth.org/admin/config/mcp, Capabilities).
+- **The forum report by itself:** with the Eurth.org connector's Data Explorer tools on (done in Discourse), a weekly scheduled task can run "Community Board: forum by week" and add posts and sign-ups history. This chat could not see the tools yet; a new chat should.
 - **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.
 - **The checks every Eurth repo has:** accessibility (axe) and a smoke test in CI, Lighthouse on main, as in `@eurth/style`'s handbook. Today the deploy only builds the page.
 - **Also from the handbook:** `CLAUDE.md`, `LICENSE` and `llms.txt`; security headers that let eurth.org show the board in a frame (`frame-ancestors`, today `'none'`); the footer's thanks as the shared footer has them.
@@ -20,6 +20,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
 
+- **Forum, real history** (13:55): forum members, active writers and sign-ups week by week since 2016, from the forum's Data Explorer report, replace the estimate.
 - **NationStates, real history** (12:15, 12:30): the NationStates numbers come from Orioni's count sheet and replace the estimate: the Europa region from 2003, where the community lived until it moved to Eurth in April 2019, and the Eurth region since.
 - **IIWiki** (11:50): a row for Eurth on IIWiki, read by the Worker every Monday: everything in Category:Eurth (2,937 on 30 November, the number the Eurth topics template shows) and what joined it in the last 30 days. History back to December 2024 is estimated from the dates pages joined the category.
 - **Platforms A to Z** (11:50): Flight paths lists the forum and Writers first, then the platforms alphabetically.
