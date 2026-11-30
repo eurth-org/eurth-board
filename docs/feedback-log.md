@@ -35,3 +35,5 @@ Every point from Stijn's reviews, and the release that did it. The releases them
 | 29 | The name "Community Board", with everything that depends on it (SEO, sharing card, home screen) | 30 Nov, 11:25 |
 | 30 | Flight paths: the platforms alphabetically | 30 Nov, 11:50 |
 | 31 | IIWiki: the Eurth pages (2,937, as Template:Eurth_topics counts them) and a counter of new ones | 30 Nov, 11:50 |
+| 32 | NationStates history from the count sheet in Google Drive | 30 Nov, 12:15 |
+| 33 | Forum history from the Eurth.org connector's custom reports | Waiting: the connector doesn't offer its Data Explorer tool here yet |

@@ -28,7 +28,7 @@ const END=monday(toD(LAST));
 const N=53;const W=[];for(let i=N-1;i>=0;i--)W.push(new Date(END.getTime()-i*7*DAY));
 const FIRST=Object.entries(D.history||{}).filter(([m])=>m!=="podcast_episodes").flatMap(([,r])=>r.map(x=>x[0])).sort()[0]||LAST;
 function weekly(metric){const v=Array(N).fill(null),m=Array(N).fill(null);for(const [d,x,meth] of (D.history?.[metric]||[])){const i=Math.round((monday(toD(d))-W[0])/(7*DAY));if(i>=0&&i<N){v[i]=x;m[i]=meth}}return{v,m}}
-const methodName={api:"read by the Worker",browser:"read in the browser",derived:"from episode dates",estimate:"estimate, not a checked number"};
+const methodName={api:"read by the Worker",browser:"read in the browser",derived:"from episode dates",estimate:"estimate, not a checked number",sheet:"from Orioni's daily NationStates count sheet"};
 const EST="estimate";
 function before(metric,days){const rows=D.history?.[metric]||[];const lim=iso(new Date(toD(LAST).getTime()-days*DAY));let r=null;for(const x of rows)if(x[0]<=lim)r=x;return r}
 
@@ -36,7 +36,7 @@ function before(metric,days){const rows=D.history?.[metric]||[];const lim=iso(ne
 const P=[
  {id:"forum",metric:"forum_members",code:"EU 001",name:"Forum members",short:"Forum",icon:"fab:discourse",unit:"registered members",kind:"audience",how:"API",url:"https://eurth.org",handle:"eurth.org",color:"#2698d4"},
  {id:"active",metric:"forum_active_90d",code:"EU 002",name:"Active writers",short:"Writers",icon:"fa:penNib",unit:"posted in the last 90 days",kind:"activity",how:"API",url:"https://eurth.org/u?order=post_count&period=quarterly",handle:"Members directory, this quarter",color:"#12a89d"},
- {id:"ns",metric:"ns_nations",code:"NS 010",name:"NationStates",short:"NationStates",icon:"fa:flag",unit:"nations in the Eurth region",kind:"audience",how:"API",url:"https://www.nationstates.net/region=eurth",handle:"region=eurth",color:"#f1592a"},
+ {id:"ns",metric:"ns_nations",code:"NS 010",name:"NationStates",short:"NationStates",icon:"fa:flag",unit:"nations in the Eurth region",kind:"audience",how:"API",url:"https://www.nationstates.net/region=eurth",handle:"region=eurth",color:"#f1592a",note:"History since August 2018 comes from Orioni's daily count sheet, \"Europa and Eurth nation count history\". Before April 2019 the community lived in the Europa region."},
  {id:"discord",metric:"discord_members",code:"DC 020",name:"Discord",short:"Discord",icon:"ln:discord",unit:"server members",kind:"audience",how:"API",url:"https://discord.gg/brhxSws",handle:"Eurth.org server",color:"#7b5cd6",extra:()=>val("discord_online")!=null?`${fmt(val("discord_online"))} online when checked`:null},
  {id:"reddit",metric:"reddit_members",code:"RD 030",name:"Reddit",short:"Reddit",icon:"ln:reddit",unit:"members of r/Eurth",kind:"audience",how:"Browser",url:"https://www.reddit.com/r/Eurth",handle:"r/Eurth",color:"#ff6a3d",note:"Reddit refuses requests from Cloudflare, so the weekly browser check-in reads this number."},
  {id:"podcast",metric:"podcast_episodes",code:"PC 040",name:"Eurth Deep Dive",short:"Podcast",icon:"ln:spotify",unit:"podcast episodes",kind:"output",how:"Browser",url:"https://open.spotify.com/show/3y9lDacl6Lj63SUYj321Sb",handle:"Spotify",color:"#bf1e2e",note:"Spotify shows follower numbers only to the show's owner, so the board counts episodes."},

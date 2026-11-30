@@ -10,6 +10,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
 - **Discord through the Eurth bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Until then Discord often refuses Cloudflare's servers, and the browser check-in reads the number.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
+- **Forum history from the Data Explorer:** members and active writers per week, from the forum's own reports, to replace the estimate. Waits for the Eurth.org connector to offer its Data Explorer tool in Claude.
 - **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.
 - **The checks every Eurth repo has:** accessibility (axe) and a smoke test in CI, Lighthouse on main, as in `@eurth/style`'s handbook. Today the deploy only builds the page.
 - **Also from the handbook:** `CLAUDE.md`, `LICENSE` and `llms.txt`; security headers that let eurth.org show the board in a frame (`frame-ancestors`, today `'none'`); the footer's thanks as the shared footer has them.
@@ -19,6 +20,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
 
+- **NationStates, real history** (12:15): the weekly NationStates numbers since August 2018 come from Orioni's daily count sheet and replace the estimate.
 - **IIWiki** (11:50): a row for Eurth on IIWiki, read by the Worker every Monday: everything in Category:Eurth (2,937 on 30 November, the number the Eurth topics template shows) and what joined it in the last 30 days. History back to December 2024 is estimated from the dates pages joined the category.
 - **Platforms A to Z** (11:50): Flight paths lists the forum and Writers first, then the platforms alphabetically.
 - **Community Board** (11:25): the board's name, back to the one Stijn prefers, in the name's line, the page title, the search and sharing tags, the sharing card and the home-screen name.

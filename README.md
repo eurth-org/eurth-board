@@ -23,7 +23,7 @@ Some platforms refuse servers or show numbers only to signed-in visitors: Instag
 
 D1 database `eurth-heartbeat` (`a90cf09a-67c4-44ef-9904-1f21f311efc8`), first used on 30 November 2026. See `schema.sql`.
 
-- `snapshots(day, metric, value, method, source, checked_at, note)`: `method` is `api`, `browser`, `derived` or `estimate`. The podcast's weekly history back to September 2024 is derived from its episode release dates. The weekly history before 30 November 2026 is `estimate`: forum members from sampled join dates, the other platforms as a straight line from the day the account started. The page draws estimates as dashed lines and never shows one as today's number.
+- `snapshots(day, metric, value, method, source, checked_at, note)`: `method` is `api`, `browser`, `derived`, `sheet` or `estimate`. NationStates' history since August 2018 is `sheet`: the Monday values from Orioni's daily "Europa and Eurth nation count history" sheet in Google Drive. The podcast's weekly history back to September 2024 is derived from its episode release dates. The weekly history before 30 November 2026 is `estimate`: forum members from sampled join dates, the other platforms as a straight line from the day the account started. The page draws estimates as dashed lines and never shows one as today's number.
 - `metrics`: the 30 metrics and what they mean.
 - `referrals`: the forum's referrals report, per day.
 - `runs`: each collection and its errors.
