@@ -319,8 +319,13 @@ function measure(){const th=topbar.offsetHeight;document.documentElement.style.s
 new ResizeObserver(measure).observe(hdr);
 addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;$("#prog").style.setProperty("--eu-progress",m>0?Math.min(1,scrollY/m):0);hideTip()},{passive:true});
 const links=[...document.querySelectorAll("#secnav a")];
-const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.setAttribute("aria-current",String(a.dataset.s===en.target.id)));const a=links.find(a=>a.dataset.s===en.target.id);if(a){const n=$("#secnav");if(a.offsetLeft<n.scrollLeft||a.offsetLeft+a.offsetWidth>n.scrollLeft+n.clientWidth)n.scrollTo({left:a.offsetLeft-8,behavior:calm?"auto":"smooth"})}}})},{rootMargin:"-30% 0px -60% 0px"});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.setAttribute("aria-current",String(a.dataset.s===en.target.id)));const a=links.find(a=>a.dataset.s===en.target.id);if(a){const n=$("#secnav");if(a.offsetLeft<n.scrollLeft+40||a.offsetLeft+a.offsetWidth>n.scrollLeft+n.clientWidth-40)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:calm?"auto":"smooth"})}}})},{rootMargin:"-30% 0px -60% 0px"});
 document.querySelectorAll("main .sec").forEach(s=>io.observe(s));
+/* the section links scroll sideways when they don't fit, with arrows at the ends (as on gov.eurth.org) */
+{const sw=$("#secwrap"),sn=$("#secnav"),bl=sw.querySelector(".left"),br=sw.querySelector(".right");
+ const edges=()=>{const l=sn.scrollLeft>2,r=sn.scrollLeft+sn.clientWidth<sn.scrollWidth-2;sw.classList.toggle("more-left",l);sw.classList.toggle("more-right",r);bl.hidden=!l;br.hidden=!r};
+ sn.addEventListener("scroll",edges,{passive:true});new ResizeObserver(edges).observe(sn);edges();
+ [bl,br].forEach(b=>b.addEventListener("click",()=>sn.scrollBy({left:(b===bl?-1:1)*Math.max(120,sn.clientWidth*.6),behavior:calm?"auto":"smooth"})))}
 links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:calm?"auto":"smooth"});try{history.replaceState(null,"","#"+a.dataset.s)}catch(_){}}));
 fill();
 const lineEntered=e=>{const h=e.target?.closest?.("a, button, summary, label");if(!h||(e.relatedTarget instanceof Node&&h.contains(e.relatedTarget)))return;replayLines(h)};

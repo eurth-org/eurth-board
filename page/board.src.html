@@ -53,10 +53,18 @@ body{overflow-x:clip}
 .eu-masthead .eu-brand{flex:none;white-space:nowrap}
 .eu-masthead .eu-bar{flex-wrap:nowrap;gap:12px}
 .eu-mark svg{width:100%;height:100%;display:block}
-.secnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.secwrap{position:relative;display:flex;min-width:0;margin-left:auto}
+.secnav{position:relative;display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
 .secnav::-webkit-scrollbar{display:none}
-@media(min-width:1240px){.secnav{mask-image:none}}
-.secnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--radius-md);color:var(--ink);font:var(--type-label);text-decoration:none;white-space:nowrap}
+.secwrap.more-left .secnav{mask-image:linear-gradient(90deg,transparent 0,#000 56px)}
+.secwrap.more-right .secnav{mask-image:linear-gradient(270deg,transparent 0,#000 56px)}
+.secwrap.more-left.more-right .secnav{mask-image:linear-gradient(90deg,transparent 0,#000 56px,#000 calc(100% - 56px),transparent 100%)}
+.secscroll{position:absolute;top:50%;z-index:1;transform:translateY(-50%);display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer}
+.secscroll::before{content:"";position:absolute;inset:-4px}
+.secscroll:hover{background:var(--hover)}
+.secscroll .ic{font-size:14px}
+.secscroll.left{left:0}.secscroll.right{right:0}
+.secnav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--radius-md);color:var(--ink);font:var(--type-label);text-decoration:none;white-space:nowrap}
 .secnav a .ic{font-size:18px;color:var(--accent-text)}
 .secnav a:hover{background:var(--hover)}
 .secnav a[aria-current=true]{background:var(--selected);color:var(--on-selected)}
@@ -265,11 +273,11 @@ svg .lab{font-weight:700}
 .foot2 p>.ic{width:22px;font-size:18px;margin-top:3px;color:var(--accent-text);justify-content:center}
 .foot2 .heart{width:1em;margin:0;color:var(--love)}
 @media(max-width:1040px){.brow{grid-template-columns:64px minmax(0,1.5fr) max-content minmax(0,1fr) 100px 24px}.brow>.how,.brow>.bspark{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(4){border-left:0;padding-left:0}.kpi:nth-child(n+4){border-top:1px solid #22222240}}
-@media(max-width:860px){.secnav a .lbl{display:none}.secnav a{padding:0 10px}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secwrap{order:2;flex-basis:100%;margin:0 -8px}.secnav a{padding:0 10px;border-radius:0}.secnav a[aria-current=true]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent-fill)}.secnav a[aria-current=true] .ic{color:var(--accent-text)}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.eu-topbar .lbl{display:none}.eu-brand-by{display:none}.sec{padding:40px 0 48px}.shead{grid-template-columns:minmax(0,1fr);gap:12px}.sicon{grid-row:auto;width:64px;height:64px;font-size:30px;border-radius:18px}.shead h2{font:var(--type-headline-sm)}.shead .lead{font:var(--type-body)}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi+.kpi{padding:14px 10px 6px 0;border-left:0;border-top:1px solid #22222240}.kpi:first-child{grid-column:1/-1;border-top:0}.kpi:nth-child(n+2):nth-child(odd){padding-left:12px;border-left:1px solid #22222240}
 .milestone{grid-template-columns:auto minmax(0,1fr)}.milestone .bar{grid-column:1/-1;grid-row:2}
-.brow{grid-template-columns:minmax(0,1fr) max-content 18px;gap:10px;padding-inline:12px}.brow>.code,.brow>.chg,.brow>.st,.brow>.how,.brow>.bspark{display:none}.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secnav{order:2;flex-basis:100%;margin:0 -8px;justify-content:space-between;mask-image:none}.f{width:17px;height:26px;font-size:19px}.f.cm{width:7px}.dest .ic{font-size:20px}.dest b{font-size:16px}.bhead{padding-inline:12px}
+.brow{grid-template-columns:minmax(0,1fr) max-content 18px;gap:10px;padding-inline:12px}.brow>.code,.brow>.chg,.brow>.st,.brow>.how,.brow>.bspark{display:none}.f{width:17px;height:26px;font-size:19px}.f.cm{width:7px}.dest .ic{font-size:20px}.dest b{font-size:16px}.bhead{padding-inline:12px}
 .chart{height:300px}.stats{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:128px minmax(0,1fr) 32px}.sharelinks{grid-template-columns:minmax(0,1fr)}.chartcard{padding:14px 10px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -290,7 +298,7 @@ svg .lab{font-weight:700}
   <div class="eu-masthead">
     <div class="eu-bar">
       <a class="eu-brand" href="#passengers" title="Community Board: back to the top"><span class="eu-yurt eu-mark" aria-hidden="true">__ICON__</span><span class="eu-brand-name">Community Board</span><span class="eu-brand-by">by Eurth</span></a>
-      <nav class="secnav" id="secnav" aria-label="Sections"></nav>
+      <div class="secwrap" id="secwrap"><button type="button" class="secscroll left" aria-label="Show earlier sections" hidden><span data-i="fa:chevronLeft"></span></button><nav class="secnav" id="secnav" aria-label="Sections"></nav><button type="button" class="secscroll right" aria-label="Show more sections" hidden><span data-i="fa:chevronRight"></span></button></div>
     </div>
     <div class="eu-progress" id="prog" aria-hidden="true"></div>
   </div>
