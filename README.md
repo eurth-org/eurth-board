@@ -47,4 +47,6 @@ Every push to `main` deploys through `.github/workflows/deploy.yml`, with the or
 
 The page follows [@eurth/style](https://style.eurth.org): the shared header (Tools menu and Deluminator; the Worker lists only tools whose launch date has passed) and footer, tokens and stylesheet, Font Awesome Free and line-md icons, and no requests to other addresses from the visitor's browser (only the members' avatars come from eurth.org).
 
+What's next is in [roadmap.md](roadmap.md); every point from the reviews is in the [feedback log](docs/feedback-log.md).
+
 Made with love by [Orioni](https://eurth.org/u/orioni) for [Eurth](https://eurth.org).

@@ -1,0 +1,38 @@
+# Roadmap
+
+Eurth Board (board.eurth.org) shows the Eurth community's numbers every week, on an airport-style board. How it works is in the [README](README.md).
+
+Three parts: what comes next, what each release added (newest first), and what's not planned. Points from Stijn's reviews are in the [feedback log](docs/feedback-log.md).
+
+## Next
+
+- **Delete the old Worker `eurth-heartbeat`:** Eurth Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
+- **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
+- **Discord through the Eurth bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Until then Discord often refuses Cloudflare's servers, and the browser check-in reads the number.
+- **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
+- **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.
+- **The checks every Eurth repo has:** accessibility (axe) and a smoke test in CI, Lighthouse on main, as in `@eurth/style`'s handbook. Today the deploy only builds the page.
+- **Also from the handbook:** `CLAUDE.md`, `LICENSE` and `llms.txt`; security headers that let eurth.org show the board in a frame (`frame-ancestors`, today `'none'`); the footer's thanks as the shared footer has them.
+- **The tagline in the name's line:** "The community's numbers, every week" doesn't fit beside the six section links, so the board leaves it out. It could return as the section links move into a menu on narrow screens.
+
+## 30 November 2026: the first week
+
+The board went live at board.eurth.org, with real numbers from the first check-in.
+
+- **Manifest** (11:06): the weekly summary is now the Manifest, with the clipboard-list icon, and speaks of a manifest. Links to `#report` still arrive there.
+- **line-md icons that you see drawing** (11:06): as `@eurth/style` draws them, when they come into view and when pointed at or focused; a still drawing for reduced motion. Ticking a platform draws its tick; copy buttons turn the clipboard into a checked one.
+- **A two-colour icon** (11:06): the figure in near-black straight on the yellow square. The same icon as favicon, Apple touch icon and Android icons, with a web manifest.
+- **History, estimated** (11:00): weekly numbers back to December 2024, drawn as dashed lines in the sparklines and Flight paths; dots mark checked numbers only, and a change measured against an estimate shows "≈". Instagram starts on its first post (7 March 2026), Threads on 11 May 2026.
+- **Every arrival route** (11:00): search engines, Eurth's platforms and sites, Facebook, email, the old Europans links and other sites, with Eurth's own in eurth-blue. Small sites are not named.
+- **Neat chart filters** (11:00): joined pills for Platform or Total, numbers or % change, and 4w, 3mo, 6mo or 1y; platforms as checkboxes. The chart opens on a year.
+- **The style guide's header** (11:00): the Tools menu, with only the tools whose door has opened (the Worker checks, not the visitor's clock), and the Deluminator. Forums, Map, News and Status live in the footer bar.
+- **The icon and the sharing card** (10:27, 10:29): three people on a yellow tile instead of a landing plane; the card shows an anonymous growth chart and the address in an eurth-blue pill.
+- **Eurth Board** (10:22): one Cloudflare Worker serves the page and the API and reads the public numbers every Monday into D1; a weekly browser check-in adds what servers can't read. Passengers, Arrivals, Flight paths, Boarding, Passport control and the weekly summary, with copy, share and download.
+
+## Not planned
+
+- **Analytics, trackers or cookies:** none. The page's security policy also blocks the scripts the eurth.org zone would inject.
+- **Guesses as today's number:** a failed check-in saves nothing. Estimates exist only as history, and always look like estimates.
+- **YouTube:** the channel is Stijn's personal account, so it stays off the board.
+- **Podcast followers:** Spotify shows them only to the show's owner, so the board counts episodes.
+- **A map of where members come from:** too complex for what it would tell.

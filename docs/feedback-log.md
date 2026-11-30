@@ -1,0 +1,34 @@
+# Feedback log
+
+Every point from Stijn's reviews, and the release that did it. The releases themselves are in [roadmap.md](../roadmap.md). All dates are 2026.
+
+| # | Asked for | Done |
+| --- | --- | --- |
+| 1 | A page with the community's numbers: forum members (passengers), active writers (posted in the last 90 days), and the followers on every Eurth platform, saved weekly with minimal input | 30 Nov, 10:22 |
+| 2 | Not scientific, but correct: on that date it was that number | 30 Nov, 10:22 (dated snapshots, nothing guessed) |
+| 3 | Less flat and dated; real numbers; clickable destinations; a graph per platform or all together, with period and scale switches | 30 Nov, 10:22 |
+| 4 | Font Awesome Free and line-md icons; the style.eurth.org look, but keep the yellow header | 30 Nov, 10:22 |
+| 5 | Hover on the graphs; share, copy and download as on gov.eurth.org | 30 Nov, 10:22 |
+| 6 | Fewer cards: sections by goal, each with a big icon, a heading, a description and an anchor; sticky section links; sparklines in the key numbers | 30 Nov, 10:22 |
+| 7 | "Departures" sounds negative: Arrivals; a sortable table; Boarding labels filter the list; Passport control; the report says "members" and names Eurth; "Made by Orioni" | 30 Nov, 10:22 |
+| 8 | Reddit, Instagram, Threads, Patreon and X numbers; YouTube removed (personal account) | 30 Nov, 10:22 |
+| 9 | Invite-only in Boarding, with a link to "Types of RP on Eurth" | 30 Nov, 10:22 |
+| 10 | The name: board.eurth.org | 30 Nov, 10:22 |
+| 11 | On GitHub under eurth-org, the subdomain on Cloudflare, deployed on every push | 30 Nov, 10:22 |
+| 12 | Arrival routes without aocr.org | 30 Nov, 10:22 (kept since: small sites are never named) |
+| 13 | Its own icon, SEO and a sharing card with that icon; yellow airline theme; the link in eurth-blue | 30 Nov, 10:22 |
+| 14 | Avatars in "Freshly stamped" | 30 Nov, 10:22 |
+| 15 | The icon's plane looks like it is crashing: three people instead | 30 Nov, 10:27 |
+| 16 | No orphan on the sharing card, and a picture that matches its promise: an anonymous graph | 30 Nov, 10:29 |
+| 17 | No horizontal line through the icon | 30 Nov, 10:29 |
+| 18 | The site didn't load | Nothing to change: a stale DNS answer on the device, cleared by flushing its cache |
+| 19 | Arrival routes cut too much: search engines, Facebook, Eurth's other subdomains back | 30 Nov, 11:00 |
+| 20 | The Arrivals line is about the people who follow and engage, not about Eurth landing places | 30 Nov, 11:00 |
+| 21 | History in the table and the graph, estimated from the oldest message where there is no data | 30 Nov, 11:00 |
+| 22 | Neat filters: joined pills (Platform \| Total), (# Numbers \| % Change), (4w \| 3mo \| 6mo \| 1y); checkboxes for platforms; working on a phone | 30 Nov, 11:00 |
+| 23 | The header as the style guide has it: Tools menu and Deluminator; Forums, Map, News and Status in the footer | 30 Nov, 11:00 |
+| 24 | Instagram from 7 March 2026, Threads from 11 May 2026 | 30 Nov, 11:00 (in the data) |
+| 25 | "Flight report" becomes "Manifest", with the clipboard-list icon and wording to match | 30 Nov, 11:06 |
+| 26 | line-md's animated icons, seen in use | 30 Nov, 11:06 |
+| 27 | A two-colour icon: the figure in black on yellow, no blue dot; the same icon as favicon and on Apple and Android | 30 Nov, 11:06 |
+| 28 | The usual `roadmap.md` | 30 Nov, 11:15 (with this log) |
