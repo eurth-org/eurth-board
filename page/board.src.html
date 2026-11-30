@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eurth Board: the community's numbers, every week</title>
+<meta name="description" content="How Eurth is doing this week: forum members, active writers, open roleplays, newcomers and every Eurth platform from NationStates to Discord, on one airport-style board.">
+<link rel="canonical" href="https://board.eurth.org/">
+<meta name="theme-color" content="#ffd100">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eurth">
+<meta property="og:url" content="https://board.eurth.org/">
+<meta property="og:title" content="Eurth Board: the community's numbers, every week">
+<meta property="og:description" content="Members, writers, open roleplays and newcomers across the forum, NationStates, Discord and every Eurth platform. Updated every Monday.">
+<meta property="og:image" content="https://board.eurth.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eurth Board: a yellow airport sign with a split-flap arrivals board of Eurth's platforms, all on time.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Eurth Board: the community's numbers, every week">
+<meta name="twitter:description" content="Members, writers, open roleplays and newcomers across every Eurth platform. Updated every Monday.">
+<meta name="twitter:image" content="https://board.eurth.org/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://board.eurth.org/#page","url":"https://board.eurth.org/","name":"Eurth Board","description":"The Eurth community's numbers, every week: forum members, active writers, open roleplays, newcomers and every Eurth platform.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Eurth","url":"https://eurth.org/"},"publisher":{"@id":"https://eurth.org/#org"}},{"@type":"Dataset","name":"Eurth community numbers","description":"Weekly snapshots of Eurth's forum, roleplay and social platform numbers since 30 November 2026.","url":"https://board.eurth.org/","temporalCoverage":"2026-11-30/..","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://board.eurth.org/api/board"}],"creator":{"@id":"https://eurth.org/#org"}},{"@type":"Organization","@id":"https://eurth.org/#org","name":"Eurth","url":"https://eurth.org/","sameAs":["https://www.reddit.com/r/Eurth","https://www.nationstates.net/region=eurth","https://bsky.app/profile/eurth.bsky.social","https://mastodon.social/@eurth","https://x.com/EurthNews","https://www.instagram.com/eurth_rp/","https://www.threads.com/@eurth_rp","https://www.patreon.com/cw/eurth"]}]}</script>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,__FONT600__) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(data:font/woff2;base64,__FONT700__) format("woff2")}
+</style>
+<style>
+/*__EURTH_CSS__*/
+</style>
+<style>
+/* VOICE everyday community page, held to the Eurth tools' standard (style.eurth.org)
+   IDEA an airport: passengers in the yellow sign band, a split-flap departures board, flight paths, boarding gates
+   PICTURE the split-flap departures board, one row per platform, real numbers checked 30 November 2026
+   COLOUR Eurth tokens (paper/night, eurth-blue), wayfinding yellow for the passenger band, space-black board; up in blue, down in amber
+   TYPE system sans from @eurth/style + Barlow Condensed on the flaps (as on status.eurth.org)
+   LAYOUT pinned name line with section links; six full-width bands, each with a big icon, a heading and three short lines */
+:root{--eu-gutter:max(16px,4vw,env(safe-area-inset-left,0px));--yel:#ffd100;--yink:#222;--board:#030303;--flap:#1c1e21;--fink:#fcf6e1;--up:var(--accent-text);--dn:var(--caution-text)}
+*{min-width:0}
+body{overflow-x:clip}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{display:inline-flex;width:1em;height:1em;flex:none}.ic svg{width:100%;height:100%;display:block}
+.eu-topbar .eu-bar{justify-content:space-between}
+.eu-topbar .lbl{white-space:nowrap}
+.eu-masthead .eu-bar{flex-wrap:nowrap;gap:12px}
+.eu-mark svg{width:100%;height:100%;display:block}
+.secnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.secnav::-webkit-scrollbar{display:none}
+.secnav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--radius-md);color:var(--ink);font:var(--type-label);text-decoration:none;white-space:nowrap}
+.secnav a .ic{font-size:18px;color:var(--accent-text)}
+.secnav a:hover{background:var(--hover)}
+.secnav a[aria-current=true]{background:var(--selected);color:var(--on-selected)}
+.secnav a[aria-current=true] .ic{color:var(--on-selected)}
+.sec{scroll-margin-top:calc(var(--eu-sticky-top,0px) + 8px);padding:56px 0 64px;border-top:1px solid var(--line)}
+.sec.alt{background:var(--surface-raised)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--eu-gutter)}
+.shead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;margin-bottom:32px}
+.sicon{grid-row:span 2;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;background:var(--accent-fill);color:#fff;font-size:40px}
+.shead h2{font:var(--type-headline);margin:0}
+.shead .lead{margin:0;color:var(--ink-muted);font:var(--type-lead)}
+.why{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.why div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;align-content:start}
+.why .ic{font-size:20px;margin-top:2px;color:var(--accent-text)}
+.why dt{font:var(--type-label)}
+.why dd{grid-column:2;margin:0;font:var(--type-body-sm);color:var(--ink-muted)}
+/* passengers */
+.pass{background:var(--yel);color:var(--yink);border-top:0}
+.pass .sicon{background:var(--yink);color:var(--yel)}
+.pass .lead,.pass .why dd{color:#3d3a2a}
+.pass .why{border-color:#2222}
+.pass .why .ic{color:var(--yink)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--yink)}
+.kpi{padding:16px 16px 4px 0;display:grid;gap:2px;align-content:start}
+.kpi+.kpi{padding-left:16px;border-left:1px solid #22222240}
+.kpi .k{font:var(--type-label);display:flex;gap:8px;align-items:center}
+.kpi .v{font:700 clamp(36px,4.4vw,52px)/1.05 var(--font-sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .d{font:600 14px/20px var(--font-sans)}
+.spark{height:44px;margin-top:8px;position:relative;cursor:crosshair}
+.spark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.milestone{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:16px;align-items:center;margin-top:24px;padding:14px 18px;background:#ffffff8c;border-radius:var(--radius-md);font:var(--type-label)}
+.milestone .bar{height:12px;border-radius:6px;background:#2222221f;overflow:hidden}
+.milestone .bar i{display:block;height:100%;background:var(--yink);border-radius:6px}
+.milestone .ic{font-size:22px}
+/* board */
+.board{background:var(--board);color:var(--fink);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-paper)}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 18px;background:var(--accent-fill);color:#fff;font:var(--type-pill)}
+.bhead small{font:700 15px/20px var(--font-sans)}
+.brow{display:grid;grid-template-columns:72px minmax(0,1.6fr) max-content minmax(0,1.2fr) 112px 84px 112px 24px;gap:14px;align-items:center;width:100%;padding:10px 18px;border:0;border-top:1px solid #1f2326;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.brow:hover,.brow:focus-visible{background:#0d353f}
+.brow:focus-visible{outline:2px solid #80c8e5;outline-offset:-2px}
+.brow.th{cursor:default;border-top:0;padding-block:10px 6px;font:600 13px/18px var(--font-sans);color:#97a59d}
+.brow.th:hover{background:none}
+.sort{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 6px;margin:0 -6px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+.sort:hover{background:#0d353f;color:#fcf6e1}
+.sort:focus-visible{outline:2px solid #80c8e5}
+.sort .ic{font-size:12px;opacity:.5}
+.sort[aria-pressed=true]{color:#fcf6e1}.sort[aria-pressed=true] .ic{opacity:1;color:var(--yel)}
+.brow.th .num{display:flex;justify-content:flex-end}
+.brow.th .dest{display:block}
+.brow.th .sort .ic{font-size:12px;grid-row:auto;color:inherit}
+.brow.th .bspark{height:auto}
+.code{font:700 16px/1 "Barlow Condensed",var(--font-sans);color:var(--yel);letter-spacing:.02em;white-space:nowrap}
+.dest{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center}
+.dest .ic{grid-row:span 2;font-size:24px;color:#80c8e5}
+.dest b{font:700 17px/1.2 var(--font-sans)}
+.dest span{font:13px/18px var(--font-sans);color:#bac1b5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flaps{display:flex;gap:2px;justify-content:flex-end}
+.f{width:22px;height:32px;display:grid;place-items:center;background:linear-gradient(#2a2d31 0 49%,#030303 49% 51%,#1f2225 51%);border-radius:3px;font:700 23px/1 "Barlow Condensed",var(--font-sans);color:var(--fink)}
+.f.sp{background:#141618}.f.cm{width:9px;background:none}
+.chg{font:14px/18px var(--font-sans);color:#bac1b5}
+.chg b{font-weight:700;color:#80c8e5}
+.chg b.flat{color:#fcf6e1}
+.bspark{height:30px;position:relative}.bspark svg{position:absolute;inset:0;width:100%;height:100%}
+.how{font:13px var(--font-sans);color:#bac1b5;display:flex;gap:6px;align-items:center}
+.st{font:700 17px/1 "Barlow Condensed",var(--font-sans);letter-spacing:.04em;white-space:nowrap}
+.st.ok{color:#8fe0a4}.st.wait{color:var(--yel)}.st.check{color:#ffc673}
+.go{color:#97a59d;font-size:16px}
+.bfoot{display:flex;flex-wrap:wrap;gap:6px 20px;padding:12px 18px;border-top:1px solid #1f2326;font:13px/18px var(--font-sans);color:#bac1b5}
+.bfoot span{display:inline-flex;gap:6px;align-items:center}
+/* chart */
+.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin-bottom:16px}
+.grp{display:grid;gap:6px}
+.grp>span{font:var(--type-label);color:var(--ink-muted)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg .eu-btn{padding-inline:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:var(--type-label);cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed=false]{color:var(--ink-muted);border-style:dashed}
+.chip[aria-pressed=false] i{background:none;outline:2px solid var(--c);outline-offset:-2px}
+.chip:disabled{opacity:.5;cursor:not-allowed}
+.chip .ic{font-size:16px}
+.chartcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:18px 18px 12px}
+.chartcard h3{font:var(--type-subtitle);margin:0 0 4px}
+.chartcard .sub{margin:0 0 8px;color:var(--ink-muted);font:var(--type-body-sm)}
+.chart{position:relative;height:400px;touch-action:pan-y}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart:focus-visible{outline:2px solid var(--focus-ring);outline-offset:4px;border-radius:4px}
+svg text{font:13px var(--font-sans);fill:var(--ink-muted)}
+svg .lab{font-weight:700}
+.tip{position:fixed;z-index:70;pointer-events:none;min-width:180px;max-width:280px;padding:10px 12px;border-radius:10px;background:var(--ink);color:var(--surface);font:13px/18px var(--font-sans);box-shadow:var(--shadow-paper)}
+.tip b{display:block;font:700 14px/20px var(--font-sans);margin-bottom:4px}
+.tip .r{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.tip .r i{width:10px;height:10px;border-radius:2px;background:var(--c)}
+.tip .r em{font-style:normal;opacity:.75;font-size:12px}
+.tip .r span:last-child{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.tip .tot{border-top:1px solid #8886;margin-top:4px;padding-top:4px}
+.readout{display:flex;flex-wrap:wrap;gap:6px 24px;margin:8px 0 0;font:var(--type-body-sm);color:var(--ink-muted)}
+.readout b{color:var(--ink)}
+.legendnote{display:flex;flex-wrap:wrap;gap:6px 18px;font:var(--type-note);color:var(--ink-muted);margin-top:8px}
+.legendnote span{display:inline-flex;align-items:center;gap:6px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.actions .eu-btn{gap:8px;padding-inline:12px;white-space:nowrap}
+.actions .ic{font-size:18px}
+/* boarding */
+.rpbar{display:flex;height:56px;border-radius:var(--radius-md);overflow:hidden;margin-bottom:8px;border:1px solid var(--line-strong)}
+.rpbar button{display:flex;align-items:center;gap:8px;padding:0 12px;border:0;font:var(--type-label);white-space:nowrap;overflow:hidden;cursor:pointer;transition:opacity .15s}
+.rpbar button[aria-pressed=false]{opacity:.35}
+.rpbar button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:-3px}
+.rpf{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 6px;border:1px solid var(--line-strong);border-radius:999px;background:var(--surface);color:var(--ink);font:var(--type-label);cursor:pointer}
+.rpf[aria-pressed=false]{border-style:dashed;color:var(--ink-muted)}
+.rpf[aria-pressed=false] .tag{opacity:.5}
+.rpf[aria-pressed=true]{border-color:var(--ink);background:var(--hover)}
+.rpf[data-f="*"]{padding-left:12px}
+.rpkey{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.s-open{background:var(--accent-fill);color:#fff}
+.s-semiopen{background:repeating-linear-gradient(135deg,var(--accent-fill) 0 8px,#5fb4e2 8px 16px);color:#fff}
+.s-semiclosed{background:repeating-linear-gradient(135deg,#7a4100 0 8px,#9a5a14 8px 16px);color:#fff}
+.s-closed{background:var(--line-strong);color:var(--surface)}
+.s-inviteonly{background:var(--ink);color:var(--surface)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px}
+.list h3{font:var(--type-subtitle);margin:0 0 4px;display:flex;gap:10px;align-items:center}
+.list h3 .ic{color:var(--accent-text)}
+.list>p{margin:0 0 12px;color:var(--ink-muted);font:var(--type-body-sm)}
+.list ol,.list ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list li a{font:700 16px/22px var(--font-sans);color:var(--ink);text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.list li a:hover{color:var(--accent-text)}
+.list .meta{grid-column:1;font:var(--type-body-sm);color:var(--ink-muted)}
+.list li.withav{grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px}
+.list li.withav a,.list li.withav .meta{grid-column:2}
+.list li.withav .side{grid-column:3}
+.av{grid-row:1/span 2;align-self:center;width:44px;height:44px;border-radius:10%;overflow:hidden;display:grid;place-items:center;background:var(--accent-fill);color:#fff;font:700 18px/1 var(--font-sans)}
+.av::before{content:attr(data-l)}
+.av img{grid-area:1/1;width:100%;height:100%;object-fit:cover}
+.av:has(img)::before{content:none}
+.list .side{grid-row:1/span 2;grid-column:2;align-self:center;text-align:right;font:var(--type-body-sm);color:var(--ink-muted);white-space:nowrap}
+.list .side b{display:block;color:var(--ink);font:700 18px/22px var(--font-sans)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font:700 12px/18px var(--font-sans);margin-right:6px;vertical-align:1px;white-space:nowrap}
+.tag.open{background:var(--accent-fill);color:#fff}
+.tag.semiopen{border:1.5px solid var(--accent-text);color:var(--accent-text)}
+.tag.semiclosed{border:1.5px dashed var(--caution-text);color:var(--caution-text)}
+.tag.closed{background:var(--line-strong);color:var(--surface)}
+.tag.inviteonly{background:var(--ink);color:var(--surface)}
+.rpguide{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 4px;font:var(--type-label);color:var(--accent-text)}
+/* arrivals */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.stat{padding:16px 18px;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--line)}
+.stat .v{font:700 40px/1.1 var(--font-sans);letter-spacing:-.02em}
+.stat .k{font:var(--type-body-sm);color:var(--ink-muted)}
+.routes{display:grid;gap:8px}
+.route{display:grid;grid-template-columns:130px minmax(0,1fr) 40px;gap:12px;align-items:center;font:var(--type-body-sm)}
+.route span{display:inline-flex;gap:8px;align-items:center}
+.route .ic{font-size:18px;color:var(--accent-text)}
+.route div{height:14px;border-radius:3px;background:var(--accent-fill)}
+.routenote{display:flex;gap:10px;margin:12px 0 0;font:var(--type-body-sm);color:var(--ink-muted)}
+.routenote .ic{font-size:16px;margin-top:2px;color:var(--accent-text)}
+.route b{text-align:right}
+/* report */
+.report{background:var(--surface-raised);border:1px solid var(--line);border-left:6px solid var(--accent-fill);border-radius:var(--radius-md);padding:20px 22px}
+.report h3{font:var(--type-subtitle);margin:0 0 10px}
+.report p{margin:0 0 10px}
+.report p:last-child{margin:0}
+.srctable{width:100%;border-collapse:collapse;font:var(--type-body-sm)}
+.srctable th{text-align:left;font:var(--type-label);padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}
+.srctable td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.srctable td:nth-child(2){font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* dialogs */
+.eu-dialog{width:min(640px,calc(100vw - 32px))}
+.eu-dialog::backdrop{background:var(--scrim)}
+.dtop{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.dtop .ic{font-size:36px;color:var(--accent-text)}
+.dtop h3{font:var(--type-headline-sm);margin:0}
+.dtop p{margin:0;color:var(--ink-muted);font:var(--type-body-sm)}
+.dtop .x{margin-left:auto}
+.dbig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
+.dbig b{font:700 48px/1 var(--font-sans);letter-spacing:-.02em}
+.dchart{position:relative;height:200px;margin:8px 0}
+.dchart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:12px 0;font:var(--type-body-sm)}
+.facts dt{color:var(--ink-muted)}.facts dd{margin:0}
+.sharelinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.sharelinks a,.sharelinks button{justify-content:flex-start;gap:10px}
+.sharelinks .ic{font-size:20px}
+.eu-toast{transition:opacity .2s}
+.foot2{display:grid;gap:10px;padding:32px 0}
+.foot2 p{margin:0;display:flex;gap:10px;align-items:flex-start}
+.foot2 p>.ic{width:22px;font-size:18px;margin-top:3px;color:var(--accent-text);justify-content:center}
+.foot2 .heart{width:1em;margin:0;color:var(--love)}
+@media(max-width:1040px){.brow{grid-template-columns:64px minmax(0,1.5fr) max-content minmax(0,1fr) 100px 24px}.brow>.how,.brow>.bspark{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(4){border-left:0;padding-left:0}.kpi:nth-child(n+4){border-top:1px solid #22222240}}
+@media(max-width:860px){.secnav a .lbl{display:none}.secnav a{padding:0 10px}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.eu-topbar .lbl{display:none}.eu-brand-by{display:none}.sec{padding:40px 0 48px}.shead{grid-template-columns:minmax(0,1fr);gap:12px}.sicon{grid-row:auto;width:64px;height:64px;font-size:30px;border-radius:18px}.shead h2{font:var(--type-headline-sm)}.shead .lead{font:var(--type-body)}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi+.kpi{padding:14px 10px 6px 0;border-left:0;border-top:1px solid #22222240}.kpi:first-child{grid-column:1/-1;border-top:0}.kpi:nth-child(n+2):nth-child(odd){padding-left:12px;border-left:1px solid #22222240}
+.milestone{grid-template-columns:auto minmax(0,1fr)}.milestone .bar{grid-column:1/-1;grid-row:2}
+.brow{grid-template-columns:minmax(0,1fr) max-content 18px;gap:10px;padding-inline:12px}.brow>.code,.brow>.chg,.brow>.st,.brow>.how,.brow>.bspark{display:none}.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secnav{order:2;flex-basis:100%;margin:0 -8px;justify-content:space-between;mask-image:none}.f{width:17px;height:26px;font-size:19px}.f.cm{width:7px}.dest .ic{font-size:20px}.dest b{font-size:16px}.bhead{padding-inline:12px}
+.chart{height:300px}.stats{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:104px minmax(0,1fr) 32px}.sharelinks{grid-template-columns:minmax(0,1fr)}.chartcard{padding:14px 10px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<a class="eu-skip vh" href="#main">Skip to the numbers</a>
+<header class="eu-header" id="top">
+  <div class="eu-topbar"><div class="eu-bar">
+        <nav class="eu-nav" aria-label="Eurth" style="display:flex;gap:8px;flex-wrap:nowrap">
+      <a class="eu-barlink" href="https://eurth.org" data-i="fa:comments"><span class="lbl">Forums</span></a>
+      <a class="eu-barlink" href="https://map.eurth.org" data-i="fa:globe"><span class="lbl">Map</span></a>
+      <a class="eu-barlink" href="https://news.eurth.org" data-i="fa:newspaper"><span class="lbl">News</span></a>
+      <a class="eu-barlink" href="https://status.eurth.org" data-i="fa:heartPulse"><span class="lbl">Status</span></a>
+    </nav>
+  </div></div>
+  <div class="eu-masthead">
+    <div class="eu-bar">
+      <a class="eu-brand" href="#passengers" title="Eurth Board: back to the top"><span class="eu-yurt eu-mark" aria-hidden="true">__ICON__</span><span class="eu-brand-name">Board</span><span class="eu-brand-by">by Eurth</span></a>
+      <nav class="secnav" id="secnav" aria-label="Sections"></nav>
+    </div>
+    <div class="eu-progress" id="prog" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="sec pass" id="passengers" aria-labelledby="h-pass">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sicon" data-i="fa:users"></div>
+      <h2 id="h-pass">Passengers</h2>
+      <p class="lead">Who is on board at eurth.org, and how many of them are flying.</p>
+      <dl class="why">
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>Forum members, recent writers, posts this week, people online and newcomers. Checked on <span id="checked"></span>.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>Passengers are everyone with an account. Active flyers posted at least once in the last 90 days: the real crew.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>A quick pulse before staff meetings: is the forum busier or quieter than usual, and are new people arriving?</dd></div>
+      </dl>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="milestone"><span data-i="fa:flagCheckered"></span><span id="ms-text"></span><div class="bar" role="img"><i id="ms-bar" style="width:0"></i></div></div>
+  </div>
+</section>
+
+<section class="sec" id="arrivals" aria-labelledby="h-dep">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sicon" data-i="fa:planeArrival"></div>
+      <h2 id="h-dep">Arrivals</h2>
+      <p class="lead">Every place Eurth has landed online, one row per platform.</p>
+      <dl class="why">
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>Today's number for each platform, how it was checked, and its status. Sort by any column. Click a row for details and a link to the platform.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>On time: checked today. Check pending: a number that still needs confirming. Delayed: waiting for the weekly browser check-in.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>One look shows where the community gathers outside the forum, and which channels need care.</dd></div>
+      </dl>
+    </div>
+    <div class="board" role="table" aria-label="Arrivals board">
+      <div class="bhead"><span>Arrivals</span><small id="bweek"></small></div>
+      <div class="brow th" role="row" id="thead"><span class="code"><button class="sort" data-sort="code">Flight</button></span><span class="dest"><button class="sort" data-sort="name">Platform</button></span><span class="num"><button class="sort" data-sort="value">Members</button></span><span class="chg">Last 30 days</span><span class="bspark">12 weeks</span><span class="how"><button class="sort" data-sort="how">Check-in</button></span><span class="st"><button class="sort" data-sort="status">Status</button></span><span class="go"></span></div>
+      <div id="rows"></div>
+      <div class="bfoot"><span><span data-i="fa:robot"></span>API: read on its own every Monday</span><span><span data-i="fa:windowMaximize"></span>Browser: Claude reads the page</span><span>Each number is a dated snapshot. History starts on 30 November 2026.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="paths" aria-labelledby="h-paths">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sicon" data-i="fa:chartLine"></div>
+      <h2 id="h-paths">Flight paths</h2>
+      <p class="lead">How each platform grows over time, alone or all together.</p>
+      <dl class="why">
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>One line per platform. Pick platforms, a period, and see each trend or the combined reach. Hover for the numbers.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>Each dot is a weekly number. % change compares each platform with the start of the period. All together adds up the platforms, so one person can count more than once.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>Spot upticks after a campaign, an event or a podcast episode, and see slow-downs early.</dd></div>
+      </dl>
+    </div>
+    <div class="tools">
+      <div class="grp"><span>Show</span><div class="seg" id="mode"><button class="eu-btn" data-v="each">Each platform</button><button class="eu-btn" data-v="sum">All together</button></div></div>
+      <div class="grp" id="scalegrp"><span>Scale</span><div class="seg" id="scale"><button class="eu-btn" data-v="num">Numbers</button><button class="eu-btn" data-v="pct">% change</button></div></div>
+      <div class="grp"><span>Period</span><div class="seg" id="period"><button class="eu-btn" data-v="4">4 weeks</button><button class="eu-btn" data-v="12">12 weeks</button><button class="eu-btn" data-v="26">6 months</button><button class="eu-btn" data-v="52">1 year</button></div></div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Platforms"></div>
+    <div class="chartcard">
+      <h3 id="ctitle"></h3>
+      <p class="sub" id="csub"></p>
+      <div class="chart" id="chart" tabindex="0" role="img" aria-label="Chart"></div>
+      <div class="legendnote"><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="currentColor"/></svg>Weekly number</span><span>Use the arrow keys on the chart to step through weeks.</span></div>
+    </div>
+    <div class="actions" id="chartActions">
+      <button class="eu-btn eu-btn--primary" data-act="link"><span data-i="ln:link"></span>Copy link</button>
+      <button class="eu-btn" data-act="share"><span data-i="fa:shareNodes"></span>Share</button>
+      <button class="eu-btn" data-act="mdtable"><span data-i="fab:markdown"></span>Copy Markdown</button>
+      <button class="eu-btn" data-act="csv"><span data-i="fa:fileCsv"></span>Download CSV</button>
+      <button class="eu-btn" data-act="png"><span data-i="fa:image"></span>Download PNG</button>
+      <button class="eu-btn" data-act="svg"><span data-i="ln:download"></span>Download SVG</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="boarding" aria-labelledby="h-board">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sicon" data-i="fa:ticket"></div>
+      <h2 id="h-board">Boarding</h2>
+      <p class="lead">Roleplays you can join, and where the action is this week.</p>
+      <dl class="why">
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>Every roleplay tagged with an RP status on the forum, and this week's busiest threads. Click a status to filter the list.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>From open to closed: Open, anyone joins. Semi-open, join within the OP's conditions. Semi-closed, an existing circle; talk to the OP first. Closed, sign up first. Invite-only, the OP names the cast. <a href="https://eurth.org/t/types-of-rp-on-eurth/18098" target="_blank" rel="noopener">Types of RP on Eurth</a></dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>New members find a story to step into, and staff see which open roleplays have gone quiet.</dd></div>
+      </dl>
+    </div>
+    <div class="rpbar" id="rpbar" role="group" aria-label="Roleplays by status: click one to show only those"></div>
+    <div class="rpkey" id="rpkey"></div>
+    <div class="two">
+      <div class="list"><h3><span data-i="fa:doorOpen"></span>Boarding now</h3><p id="rpnote"></p><ol id="rplist"></ol><button class="eu-btn" id="rpmore" style="margin-top:12px" hidden></button></div>
+      <div class="list"><h3><span data-i="fa:fire"></span>Busiest this week</h3><p>Most active threads in the last 7 days.</p><ol id="hot"></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="passport" aria-labelledby="h-arr">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sicon" data-i="fa:passport"></div>
+      <h2 id="h-arr">Passport control</h2>
+      <p class="lead">Newcomers through the gate, and the routes they came by.</p>
+      <dl class="why">
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>New accounts, this month's introductions, and visits to the forum from each social platform.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>A new account is a passport issued. An introduction, a first post in "Hello, my name is…", is the stamp. A route is the site someone clicked from.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>Welcome newcomers in time, and put effort into the channels that actually bring people.</dd></div>
+      </dl>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="st-30"></div><div class="k">New members in the last 30 days</div></div>
+      <div class="stat"><div class="v" id="st-7"></div><div class="k" id="st-7-k">New members in the last 7 days</div></div>
+      <div class="stat"><div class="v" id="st-in"></div><div class="k" id="st-in-k">Introductions this month</div></div>
+    </div>
+    <div class="two">
+      <div class="list"><h3><span data-i="fa:stamp"></span>Freshly stamped</h3><p>The latest introductions, newest first. Say hello.</p><ol id="hello"></ol></div>
+      <div class="list"><h3><span data-i="fa:route"></span>Arrival routes</h3><p id="routes-lead"></p><div class="routes" id="routes"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="report" aria-labelledby="h-rep">
+  <div class="wrap">
+    <div class="shead">
+      <div class="sicon" data-i="fa:bullhorn"></div>
+      <h2 id="h-rep">Flight report</h2>
+      <p class="lead">This week's summary in plain words, ready to post anywhere, and where every number comes from.</p>
+      <dl class="why">
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>A short report built from the real numbers above, plus the source of each figure.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>The report says "members", not "passengers", and names Eurth, so it reads well on its own. Each number is a dated snapshot; a failed check-in gives no number rather than a guess.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>Share the heartbeat on the forum and Discord every Monday, so the whole community sees it.</dd></div>
+      </dl>
+    </div>
+    <div class="two">
+      <div>
+        <div class="report" id="reportcard"></div>
+        <div class="actions" id="reportActions">
+          <button class="eu-btn eu-btn--primary" data-act="mdreport"><span data-i="fab:markdown"></span>Copy for the forum</button>
+          <button class="eu-btn" data-act="discord"><span data-i="ln:discord"></span>Copy for Discord</button>
+          <button class="eu-btn" data-act="text"><span data-i="fa:alignLeft"></span>Copy text</button>
+          <button class="eu-btn" data-act="share"><span data-i="fa:shareNodes"></span>Share</button>
+        </div>
+      </div>
+      <div class="list"><h3><span data-i="fa:magnifyingGlassChart"></span>Where the numbers come from</h3><p id="src-when"></p><div class="scroll"><table class="srctable"><thead><tr><th>Platform</th><th>Number</th><th>Source</th></tr></thead><tbody id="src"></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="eu-footer">
+  <div class="wrap foot2">
+    <p><span class="ic" style="font-size:22px;margin-top:0">__YURT__</span><span>Made with love <span class="ic heart" data-i="ln:heartFilled" style="color:var(--love);vertical-align:-2px"></span> by <a href="https://eurth.org/u/orioni">Orioni</a> for <a href="https://eurth.org">Eurth</a>, a worldbuilding and roleplay community, and the people who live in it. Going strong since 2004.</span></p>
+    <p><span data-i="fa:clock"></span><span>The numbers are saved every Monday by a small Cloudflare Worker, and history starts on 30 November 2026. Forum lists refresh every 15 minutes.</span></p>
+    <p><span data-i="fa:copyright"></span><span>Icons by Font Awesome (CC BY 4.0) and line-md (MIT).</span></p>
+  </div>
+  <div class="eu-bottombar"><div class="eu-bar">
+    <a class="eu-barlink" href="https://eurth.org" data-i="fa:comments"><span class="lbl">Forums</span></a>
+    <a class="eu-barlink" href="https://map.eurth.org" data-i="fa:globe"><span class="lbl">Map</span></a>
+    <a class="eu-barlink" href="https://news.eurth.org" data-i="fa:newspaper"><span class="lbl">News</span></a>
+    <a class="eu-barlink" href="https://status.eurth.org" data-i="fa:heartPulse"><span class="lbl">Status</span></a>
+    <a class="eu-barlink" href="https://eurth.org/signup" aria-current="page" data-i="fa:userPlus"><span class="lbl">Join Eurth</span></a>
+  </div></div>
+</footer>
+
+<dialog class="eu-dialog" id="detail" aria-labelledby="d-name"></dialog>
+<dialog class="eu-dialog" id="sharedlg" aria-labelledby="s-title"></dialog>
+<div class="tip" id="tip" hidden></div>
+<div class="eu-toast" id="toast" role="status" hidden></div>
+
+<script id="board-data" type="application/json">/*__BOARD_DATA__*/null</script>
+<script>
+/*__BOARD_JS__*/
+</script>
+</body>
+</html>

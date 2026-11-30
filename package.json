@@ -1,0 +1,18 @@
+{
+  "name": "eurth-board",
+  "private": true,
+  "description": "Eurth Board (board.eurth.org): the Eurth community's numbers, every week.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "images": "npx -y playwright@1.48.2 --version >/dev/null && node tools/images.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@eurth/style": "github:eurth-org/eurth-style#semver:^1",
+    "@fontsource/barlow-condensed": "5.1.0",
+    "@fortawesome/free-brands-svg-icons": "6.7.2",
+    "@fortawesome/free-solid-svg-icons": "6.7.2",
+    "wrangler": "^4"
+  }
+}

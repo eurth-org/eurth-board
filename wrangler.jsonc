@@ -1,0 +1,23 @@
+// Eurth Board: one Worker serves the page and the API, and collects the numbers every Monday.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eurth-board",
+  // The Cloudflare account that holds the eurth.org zone. Not a secret.
+  "account_id": "0954ead81ed9fd06d343580d95902280",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "board.eurth.org", "custom_domain": true }],
+  // Monday 05:44 UTC (06:44 in Brussels). The browser check-in follows at 08:13 Brussels time.
+  "triggers": { "crons": ["44 5 * * 1"] },
+  // The database keeps its first name; only Workers see it.
+  "d1_databases": [{ "binding": "DB", "database_name": "eurth-heartbeat", "database_id": "a90cf09a-67c4-44ef-9904-1f21f311efc8" }],
+  // The page, the mark and the images are built into the Worker (npm run build, npm run images).
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.svg"], "fallthrough": true },
+    { "type": "Data", "globs": ["**/*.png"], "fallthrough": true }
+  ],
+  "observability": { "enabled": true }
+  // Secrets, set with "wrangler secret put": COLLECT_KEY, DISCORD_GUILD_ID, DISCORD_BOT_TOKEN.
+}
