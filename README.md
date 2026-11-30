@@ -15,7 +15,7 @@ One Cloudflare Worker (`eurth-board`) does three jobs:
 
 1. **Every Monday at 05:44 UTC** it reads the public numbers: eurth.org (`about.json`, the members directory and the RP tags), NationStates, Bluesky, Mastodon and IIWiki (everything in Category:Eurth, as the Eurth topics template counts it, and what joined it in 30 days). It also tries Discord and Reddit. It saves one row per metric per day in D1. A read that fails saves nothing, never a guess.
 2. **It serves the page.** It builds this moment's data into `src/index.html`. The forum lists are cached for 15 minutes.
-3. **It serves the API:** `/api/board`, `/api/latest`, `/api/history?metric=a,b&weeks=52`, `/api/metrics` and `/api/runs`. `POST /api/collect` with `Authorization: Bearer <COLLECT_KEY>` runs a collection now; `?backfill=iiwiki` saves IIWiki's estimated weekly history once.
+3. **It serves the API:** `/api/board`, `/api/latest`, `/api/history?metric=a,b&weeks=52`, `/api/metrics` and `/api/runs`. `POST /api/collect` with `Authorization: Bearer <COLLECT_KEY>` runs a collection now; `?backfill=iiwiki` saves IIWiki's estimated weekly history once; `?backfill=discord&channel=<id>&before=<message id>&pages=8` reads Discord's member counts from the welcome messages in #welcome-doormat, a few hundred messages per call (`dry=1` shows samples first). It needs `DISCORD_BOT_TOKEN`.
 
 Some platforms refuse servers or show numbers only to signed-in visitors: Instagram, Threads, X, Patreon, the podcast, Reddit, and Discord without the bot token. For these, a weekly Claude scheduled task ("Eurth board weekly browser check-in", Mondays at 08:13 Brussels time) reads them in the browser on the Mac mini and writes them into D1. It also reads the forum's "Top referrers by browser pageviews" report.
 

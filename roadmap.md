@@ -8,7 +8,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 - **Delete the old Worker `eurth-heartbeat`:** Community Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
 - **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
-- **Discord through the Eurth bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Until then Discord often refuses Cloudflare's servers, and the browser check-in reads the number.
+- **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Then the Monday reading asks Discord directly (no more refusals), and `?backfill=discord` reads the member count in every welcome message in #welcome-doormat, for Discord's real history. Waiting for the token and the channel's ID.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
 - **The forum report by itself:** with the Eurth.org connector's Data Explorer tools on (done in Discourse), a weekly scheduled task can run "Community Board: forum by week" and add posts and sign-ups history. This chat could not see the tools yet; a new chat should.
 - **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.

@@ -41,3 +41,4 @@ Every point from Stijn's reviews, and the release that did it. The releases them
 | 35 | IIWiki milestones (2,600 on 16 Jan, 2,801 on 16 Jul, 2,900 on 22 Oct 2026) in the history, with the pace | 30 Nov, 14:05 |
 | 36 | On phones the section links shrink to icons: use gov.eurth.org's scrolling tabs | 30 Nov, 14:35 |
 | 37 | The progress line hides the current tab: coloured icons and underlines, and a small hover animation, as on gov.eurth.org | 30 Nov, 15:45 |
+| 38 | Discord history from the member counts in the #welcome-doormat welcome messages | Ready in the Worker; waiting for the bot token and the channel ID |
