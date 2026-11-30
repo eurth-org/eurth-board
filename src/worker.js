@@ -187,6 +187,56 @@ async function backfillIiwiki(env) {
   return { pages: all.length, weeks: rows.length, oldest: rows[rows.length - 1] };
 }
 
+// One-off: Discord's member count over time, from the welcome messages in #welcome-doormat.
+// Each welcome says how many members the server had when someone joined. Needs the Eurth bot's
+// token (secret DISCORD_BOT_TOKEN) with Read Message History in that channel. Resumable: each call
+// reads `pages` x 100 messages older than `before` and returns the next `before`, so the Worker
+// stays inside the free plan's limits. `dry=1` only returns sample texts, to check the pattern.
+async function backfillDiscord(env, url) {
+  if (!env.DISCORD_BOT_TOKEN) return { error: 'DISCORD_BOT_TOKEN is not set' };
+  const channel = url.searchParams.get('channel');
+  if (!/^\d{5,25}$/.test(channel || '')) return { error: 'Give ?channel=<channel id>' };
+  const pages = Math.min(40, Math.max(1, parseInt(url.searchParams.get('pages') || '8', 10)));
+  const dry = url.searchParams.get('dry') === '1';
+  const re = new RegExp(url.searchParams.get('re') || '(?:member|members)\\D{0,15}?#?\\s*(\\d{1,3}(?:[,.]\\d{3})+|\\d+)|#?(\\d{1,3}(?:[,.]\\d{3})+|\\d+)(?:st|nd|rd|th)?\\s+member', 'i');
+  let before = url.searchParams.get('before') || '';
+  const seen = [];
+  let done = false;
+  for (let i = 0; i < pages; i++) {
+    const r = await fetch(`https://discord.com/api/v10/channels/${channel}/messages?limit=100${before ? `&before=${before}` : ''}`, {
+      headers: { authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'user-agent': UA },
+    });
+    if (r.status === 429) { await new Promise((ok) => setTimeout(ok, Math.min(10, Number(r.headers.get('retry-after')) || 2) * 1000)); i--; continue; }
+    if (!r.ok) return { error: `Discord answered ${r.status}`, before };
+    const ms = await r.json();
+    if (!ms.length) { done = true; break; }
+    for (const m of ms) {
+      const text = [m.content, ...(m.embeds || []).flatMap((e) => [e.title, e.description, e.footer?.text, ...(e.fields || []).flatMap((f) => [f.name, f.value])])].filter(Boolean).join(' | ');
+      seen.push({ t: m.timestamp, bot: !!m.author?.bot, text });
+    }
+    before = ms[ms.length - 1].id;
+  }
+  if (dry) return { before, done, sample: seen.slice(0, 10).map((m) => ({ t: m.t, bot: m.bot, text: m.text.slice(0, 300) })) };
+  const perDay = new Map();
+  let matched = 0;
+  for (const m of seen) {
+    const hit = m.text.match(re);
+    if (!hit) continue;
+    const n = parseInt((hit[1] || hit[2]).replace(/[,.]/g, ''), 10);
+    if (!Number.isFinite(n) || n < 1 || n > 1e6) continue;
+    matched++;
+    const day = m.t.slice(0, 10);
+    perDay.set(day, Math.max(perDay.get(day) || 0, n));
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const sql = `INSERT INTO snapshots (day, metric, value, method, source, checked_at, note) VALUES (?1, 'discord_members', ?2, 'welcome', 'Welcome messages in #welcome-doormat', ?3, 'The member count in the last welcome message of that day')
+    ON CONFLICT(day, metric) DO UPDATE SET value = excluded.value, method = excluded.method, source = excluded.source, note = excluded.note WHERE snapshots.method IN ('estimate', 'welcome')`;
+  const rows = [...perDay].filter(([day]) => day < today);
+  if (rows.length) await env.DB.batch(rows.map(([day, n]) => env.DB.prepare(sql).bind(day, n, today)));
+  const days = rows.map(([d]) => d).sort();
+  return { before, done, messages: seen.length, matched, saved: rows.length, from: days[0] || null, to: days[days.length - 1] || null };
+}
+
 async function collect(env, trigger) {
   const now = new Date();
   const day = now.toISOString().slice(0, 10);
@@ -308,6 +358,7 @@ export default {
       const key = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       if (!env.COLLECT_KEY || key !== env.COLLECT_KEY) return json({ error: 'Not allowed' }, 401);
       if (url.searchParams.get('backfill') === 'iiwiki') return json(await backfillIiwiki(env));
+      if (url.searchParams.get('backfill') === 'discord') return json(await backfillDiscord(env, url));
       return json(await collect(env, 'manual'));
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Use GET' }, 405);

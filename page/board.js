@@ -28,7 +28,7 @@ const END=monday(toD(LAST));
 const N=53;const W=[];for(let i=N-1;i>=0;i--)W.push(new Date(END.getTime()-i*7*DAY));
 const FIRST=Object.entries(D.history||{}).filter(([m])=>m!=="podcast_episodes").flatMap(([,r])=>r.map(x=>x[0])).sort()[0]||LAST;
 function weekly(metric){const v=Array(N).fill(null),m=Array(N).fill(null);for(const [d,x,meth] of (D.history?.[metric]||[])){const i=Math.round((monday(toD(d))-W[0])/(7*DAY));if(i>=0&&i<N){v[i]=x;m[i]=meth}}return{v,m}}
-const methodName={api:"read by the Worker",browser:"read in the browser",derived:"from episode dates",estimate:"estimate, not a checked number",sheet:"from Orioni's NationStates count sheet",report:"from the forum's Data Explorer report",milestone:"a milestone announced on the forum"};
+const methodName={api:"read by the Worker",browser:"read in the browser",derived:"from episode dates",estimate:"estimate, not a checked number",sheet:"from Orioni's NationStates count sheet",report:"from the forum's Data Explorer report",milestone:"a milestone announced on the forum",welcome:"from a welcome message in #welcome-doormat"};
 const EST="estimate";
 function before(metric,days){const rows=D.history?.[metric]||[];const lim=iso(new Date(toD(LAST).getTime()-days*DAY));let r=null;for(const x of rows)if(x[0]<=lim)r=x;return r}
 
