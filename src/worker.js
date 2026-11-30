@@ -24,6 +24,7 @@ import TOOLS from './tools.json';
 
 const UA = 'eurth-board/1.0 (+https://board.eurth.org)';
 const FORUM = 'https://eurth.org';
+const IIWIKI = 'https://iiwiki.com/w/api.php';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data, null, 2), {
@@ -132,12 +133,57 @@ const readers = {
       ['mastodon_posts', d.statuses_count, 'Mastodon API'],
     ];
   },
+  async iiwiki() {
+    // Eurth's articles on IIWiki: the pages in Category:Eurth, and how many joined it in the
+    // last 30 days. IIWiki sits behind a Cloudflare check that can refuse servers; when it
+    // does, the browser check-in reads the numbers instead.
+    const d = await getJSON(`${IIWIKI}?action=query&prop=categoryinfo&titles=Category:Eurth&format=json&formatversion=2`);
+    const pages = d.query?.pages?.[0]?.categoryinfo?.pages;
+    const since = new Date(Date.now() - 30 * 864e5).toISOString();
+    const added = await iiwikiMembers(since);
+    return [
+      ['iiwiki_articles', pages, 'IIWiki API, Category:Eurth'],
+      ['iiwiki_new_30d', added.length, 'IIWiki API, pages added to Category:Eurth in 30 days'],
+    ];
+  },
   async reddit() {
     // Reddit often refuses cloud servers. When it does, the browser check-in fills this in.
     const d = await getJSON('https://www.reddit.com/r/Eurth/about.json');
     return [['reddit_members', d.data.subscribers, 'Reddit about.json']];
   },
 };
+
+// The articles in Category:Eurth with the time each joined it, newest first, back to `since`
+// (an ISO time) or all of them.
+async function iiwikiMembers(since) {
+  const out = [];
+  let cont = '';
+  for (let i = 0; i < 40; i++) {
+    const d = await getJSON(`${IIWIKI}?action=query&list=categorymembers&cmtitle=Category:Eurth&cmnamespace=0&cmprop=title|timestamp&cmsort=timestamp&cmdir=desc&cmlimit=500&format=json&formatversion=2${since ? `&cmend=${since}` : ''}${cont}`);
+    out.push(...(d.query?.categorymembers || []));
+    if (!d.continue?.cmcontinue) break;
+    cont = `&cmcontinue=${encodeURIComponent(d.continue.cmcontinue)}`;
+  }
+  return out;
+}
+
+// One-off: weekly history of Eurth's IIWiki articles, from the time each page joined the
+// category. Pages that left it can't be seen, so this is saved as an estimate.
+async function backfillIiwiki(env) {
+  const all = await iiwikiMembers(null);
+  const times = all.map((m) => m.timestamp.slice(0, 10)).sort();
+  const today = new Date().toISOString().slice(0, 10);
+  const monday = new Date(); monday.setUTCDate(monday.getUTCDate() - ((monday.getUTCDay() + 6) % 7));
+  const rows = [];
+  for (let w = 1; w <= 104; w++) {
+    const day = new Date(monday.getTime() - w * 7 * 864e5).toISOString().slice(0, 10);
+    const n = times.filter((t) => t <= day).length;
+    rows.push([day, n]);
+  }
+  const sql = `INSERT OR IGNORE INTO snapshots (day, metric, value, method, source, checked_at, note) VALUES (?1, 'iiwiki_articles', ?2, 'estimate', 'IIWiki API, dates pages joined Category:Eurth', ?3, 'Estimate: pages that left the category are not counted')`;
+  await env.DB.batch(rows.map(([day, n]) => env.DB.prepare(sql).bind(day, n, today)));
+  return { pages: all.length, weeks: rows.length, oldest: rows[rows.length - 1] };
+}
 
 async function collect(env, trigger) {
   const now = new Date();
@@ -259,6 +305,7 @@ export default {
     if (url.pathname === '/api/collect' && request.method === 'POST') {
       const key = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       if (!env.COLLECT_KEY || key !== env.COLLECT_KEY) return json({ error: 'Not allowed' }, 401);
+      if (url.searchParams.get('backfill') === 'iiwiki') return json(await backfillIiwiki(env));
       return json(await collect(env, 'manual'));
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Use GET' }, 405);

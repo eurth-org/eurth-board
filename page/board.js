@@ -46,12 +46,15 @@ const P=[
  {id:"x",metric:"x_followers",code:"X 080",name:"X",short:"X",icon:"ln:twitterX",unit:"followers",kind:"audience",how:"Browser",url:"https://x.com/EurthNews",handle:"@EurthNews",color:"#808281",note:"X shows numbers only to signed-in visitors, so the weekly browser check-in reads them."},
  {id:"instagram",metric:"instagram_followers",code:"IG 090",name:"Instagram",short:"Instagram",icon:"ln:instagram",unit:"followers",kind:"audience",how:"Browser",url:"https://www.instagram.com/eurth_rp/",handle:"@eurth_rp",color:"#c13584",note:"Instagram shows numbers only to signed-in visitors, so the weekly browser check-in reads them."},
  {id:"threads",metric:"threads_followers",code:"TH 100",name:"Threads",short:"Threads",icon:"fab:threads",unit:"followers",kind:"audience",how:"Browser",url:"https://www.threads.com/@eurth_rp",handle:"@eurth_rp",color:"#555",note:"Threads shows numbers only to signed-in visitors, so the weekly browser check-in reads them."}
+,
+ {id:"iiwiki",metric:"iiwiki_articles",code:"WK 110",name:"IIWiki",short:"IIWiki",icon:"fa:bookAtlas",unit:"Eurth articles",kind:"output",how:"API",url:"https://iiwiki.com/wiki/Category:Eurth",handle:"Category:Eurth",color:"#8a6d3b",extra:()=>val("iiwiki_new_30d")!=null?`${fmt(val("iiwiki_new_30d"))} added in the last 30 days`:null,note:"Counts the pages in Category:Eurth. History before 30 November 2026 is estimated from the dates pages joined the category."}
 ];
 for(const p of P){const l=L[p.metric];p.value=l?.value??null;p.day=l?.day||null;p.method=l?.method||null;p.src=l?.source||"Waiting for the first check-in";const w=weekly(p.metric);p.hist=w.v;p.meth=w.m;p.points=w.v.filter(x=>x!=null).length}
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const status=p=>p.value==null?["Awaiting check-in","wait"]:p.day<iso(END)?["Delayed","wait"]:["On time","ok"];
 function change(p){
  if(p.value==null)return "Awaiting check-in";
+ if(p.id==="iiwiki"&&val("iiwiki_new_30d")!=null)return `<b class="${val("iiwiki_new_30d")>0?"":"flat"}">${val("iiwiki_new_30d")>0?"▲ +":"■ "}${fmt(val("iiwiki_new_30d"))}</b> new in 30 days`;
  const b=before(p.metric,28);
  if(b){const d=p.value-b[1],e=b[2]===EST;return `<b class="${d>0?"":"flat"}"${e?' title="Compared with an estimate"':""}>${d>0?"▲":d<0?"▼":"■"} ${e?"≈":""}${d>0?"+":d<0?"−":""}${fmt(Math.abs(d))}</b> since ${short(b[0])}`}
  if(p.id==="forum"&&val("forum_signups_30d")!=null)return `<b>▲ +${fmt(val("forum_signups_30d"))}</b> joined`;
@@ -121,7 +124,8 @@ $("#thead").addEventListener("click",e=>{const b=e.target.closest(".sort");if(!b
 const charted=P.filter(p=>p.points>0);
 const S={mode:"each",scale:"num",period:52,on:new Set(["forum","ns","discord","patreon","reddit"].filter(id=>byId[id].points))};
 const chipsEl=$("#chips");
-function renderChips(){if(!chipsEl.children.length)chipsEl.innerHTML=P.map(p=>`<button type="button" class="chip" role="checkbox" style="--c:${p.color}" data-p="${p.id}"><span class="box">${ic("ln:confirm")}</span>${ic(p.icon)}<span>${esc(p.short)}</span></button>`).join("");
+const chipRank=p=>p.id==="forum"?0:p.id==="active"?1:2; // the forum first, then the platforms A to Z
+function renderChips(){if(!chipsEl.children.length)chipsEl.innerHTML=[...P].sort((a,b)=>chipRank(a)-chipRank(b)||a.short.localeCompare(b.short,"en",{sensitivity:"base"})).map(p=>`<button type="button" class="chip" role="checkbox" style="--c:${p.color}" data-p="${p.id}"><span class="box">${ic("ln:confirm")}</span>${ic(p.icon)}<span>${esc(p.short)}</span></button>`).join("");
  chipsEl.querySelectorAll(".chip").forEach(b=>{const p=byId[b.dataset.p];const dis=!p.points||(S.mode==="sum"&&p.kind!=="audience");const on=S.on.has(p.id)&&!dis;if(b.getAttribute("aria-checked")!==String(on)){b.setAttribute("aria-checked",String(on));if(on)replayLines(b.querySelector(".box"))}b.disabled=dis;b.title=dis?(p.points?"Not people, so not in the total":"No number yet"):""})}
 function setSeg(id,v){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==String(v))))}
 const chartEl=$("#chart");let hoverI=null,geom=null;
@@ -244,7 +248,7 @@ $("#routes").innerHTML=(got.length?`<p class="routekey"><span><i></i>Eurth's own
 
 /* ---------- report ---------- */
 const plat=(id,word)=>{const p=byId[id];return p.value==null?null:`${fmt(p.value)} ${word}`};
-const elsewhere=[plat("ns","nations in the Eurth region on NationStates"),plat("discord","members on Discord"),plat("x","followers on X"),plat("patreon","members on Patreon"),plat("reddit","on Reddit"),plat("bluesky","on Bluesky"),plat("instagram","on Instagram"),plat("mastodon","on Mastodon"),plat("threads","on Threads")].filter(Boolean);
+const elsewhere=[plat("ns","nations in the Eurth region on NationStates"),plat("discord","members on Discord"),plat("x","followers on X"),plat("patreon","members on Patreon"),plat("reddit","on Reddit"),plat("bluesky","on Bluesky"),plat("instagram","on Instagram"),plat("mastodon","on Mastodon"),plat("threads","on Threads"),plat("iiwiki","Eurth articles on IIWiki")].filter(Boolean);
 const hot0=(D.hot||[])[0];
 const R={title:`Eurth manifest, week ${isoWeek(END)} (${dayY(END)})`,lines:[
  members!=null&&`The Eurth forum has ${fmt(members)} members: ${fmt(val("forum_signups_30d"))} joined in the last 30 days, ${fmt(val("forum_signups_7d"))} this week.`,
