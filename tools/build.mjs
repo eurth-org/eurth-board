@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const require = createRequire(path.join(root, 'package.json'));
@@ -22,7 +23,7 @@ const js = read(path.join(root, 'page/board.js'));
 const icon = read(path.join(root, 'page/icon.svg')).trim();
 const yurt = read(path.join(styleDir, 'src/assets/eurth-yurt-circle.svg')).trim();
 const css = read(path.join(styleDir, 'dist/eurth.css'));
-const lineSrc = read(path.join(styleDir, 'src/line-md.js'));
+const LINE = await import(pathToFileURL(path.join(styleDir, 'src/line.js')).href);
 // The Deluminator's own drawn icons (sun, moon, auto), taken from @eurth/style's component.
 const delumSrc = read(path.join(styleDir, 'src/components/Deluminator.svelte'));
 const delum = Object.fromEntries(['sun', 'moon', 'auto'].map((n) => {
@@ -47,8 +48,10 @@ for (const k of keys) {
     const d = (set === 'fa' ? fas : fab)['fa' + cap];
     d ? (icons[k] = faSvg(d)) : missing.push(k);
   } else {
-    const m = lineSrc.match(new RegExp(`export const line${cap} = .*?\\(\\{ name: "[^"]+", body: ("(?:[^"\\\\]|\\\\.)*")`));
-    m ? (icons[k] = `<svg viewBox="0 0 24 24">${JSON.parse(m[1])}</svg>`) : missing.push(k);
+    // Two drawings per icon, as @eurth/style's Line component: one that draws itself and the
+    // finished one for reduced motion. Q0Q in the ids becomes a number per copy in the page.
+    const def = LINE[`line${cap}`];
+    def ? (icons[k] = LINE.lineSvg(def, 'Q0Q')) : missing.push(k);
   }
 }
 if (missing.length) throw new Error(`Icons not found: ${missing.join(', ')}`);

@@ -45,5 +45,11 @@ await page.screenshot({ path: path.join(root, 'src/og.png') });
 const p2 = await browser.newPage({ viewport: { width: 180, height: 180 } });
 await p2.setContent(`<body style="margin:0;background:#ffd100">${sized(180).replace('rx="14"', 'rx="0"')}</body>`);
 await p2.screenshot({ path: path.join(root, 'src/apple-touch-icon.png') });
+// Android and installed apps: full-bleed yellow, the figure inside the maskable safe zone.
+for (const s of [192, 512]) {
+  const p3 = await browser.newPage({ viewport: { width: s, height: s } });
+  await p3.setContent(`<body style="margin:0;background:#ffd100;display:grid;place-items:center;height:${s}px">${sized(Math.round(s * 0.8)).replace('rx="14"', 'rx="0"')}</body>`);
+  await p3.screenshot({ path: path.join(root, `src/icon-${s}.png`) });
+}
 await browser.close();
-console.log('src/og.png and src/apple-touch-icon.png written');
+console.log('src/og.png, src/apple-touch-icon.png, src/icon-192.png and src/icon-512.png written');

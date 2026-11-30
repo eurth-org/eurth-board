@@ -7,7 +7,7 @@
 - **Flight paths:** weekly history per platform or as a total, as numbers or % change, over 4 weeks to a year, with CSV, PNG and SVG downloads. Estimates are dashed.
 - **Boarding:** roleplays by RP status ([Types of RP on Eurth](https://eurth.org/t/types-of-rp-on-eurth/18098)) and this week's busiest threads.
 - **Passport control:** new members, the latest introductions and every arrival route (search engines, Eurth's platforms and sites, Facebook, email and other sites).
-- **Flight report:** a weekly summary to paste on the forum or Discord.
+- **Manifest:** who is on board this week, in plain words, to paste on the forum or Discord, with the source of every number.
 
 ## How it works
 

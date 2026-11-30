@@ -10,6 +10,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eurth">
 <meta property="og:url" content="https://board.eurth.org/">
@@ -357,7 +358,7 @@ svg .lab{font-weight:700}
     <div class="actions" id="chartActions">
       <button class="eu-btn eu-btn--primary" data-act="link"><span data-i="ln:link"></span>Copy link</button>
       <button class="eu-btn" data-act="share"><span data-i="fa:shareNodes"></span>Share</button>
-      <button class="eu-btn" data-act="mdtable"><span data-i="fab:markdown"></span>Copy Markdown</button>
+      <button class="eu-btn" data-act="mdtable"><span data-i="ln:clipboard"></span>Copy Markdown</button>
       <button class="eu-btn" data-act="csv"><span data-i="fa:fileCsv"></span>Download CSV</button>
       <button class="eu-btn" data-act="png"><span data-i="fa:image"></span>Download PNG</button>
       <button class="eu-btn" data-act="svg"><span data-i="ln:download"></span>Download SVG</button>
@@ -410,25 +411,25 @@ svg .lab{font-weight:700}
   </div>
 </section>
 
-<section class="sec" id="report" aria-labelledby="h-rep">
+<section class="sec" id="manifest" aria-labelledby="h-man">
   <div class="wrap">
     <div class="shead">
-      <div class="sicon" data-i="fa:bullhorn"></div>
-      <h2 id="h-rep">Flight report</h2>
-      <p class="lead">This week's summary in plain words, ready to post anywhere, and where every number comes from.</p>
+      <div class="sicon" data-i="fa:clipboardList"></div>
+      <h2 id="h-man">Manifest</h2>
+      <p class="lead">This week's manifest: who is on board, in plain words, ready to post anywhere.</p>
       <dl class="why">
-        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>A short report built from the real numbers above, plus the source of each figure.</dd></div>
-        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>The report says "members", not "passengers", and names Eurth, so it reads well on its own. Each number is a dated snapshot; a failed check-in gives no number rather than a guess.</dd></div>
-        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>Share the heartbeat on the forum and Discord every Monday, so the whole community sees it.</dd></div>
+        <div><span data-i="fa:eye"></span><dt>What's here</dt><dd>The weekly manifest, written from the real numbers above, and the source of each figure.</dd></div>
+        <div><span data-i="fa:compass"></span><dt>What it means</dt><dd>A manifest lists everyone on board. This one says "members", not "passengers", and names Eurth, so it reads well on its own. Each number is a dated snapshot; a failed check-in gives no number rather than a guess.</dd></div>
+        <div><span data-i="fa:lightbulb"></span><dt>Why it helps</dt><dd>Post the manifest on the forum and Discord every Monday, so the whole community sees who is on board.</dd></div>
       </dl>
     </div>
     <div class="two">
       <div>
         <div class="report" id="reportcard"></div>
         <div class="actions" id="reportActions">
-          <button class="eu-btn eu-btn--primary" data-act="mdreport"><span data-i="fab:markdown"></span>Copy for the forum</button>
+          <button class="eu-btn eu-btn--primary" data-act="mdreport"><span data-i="ln:clipboardList"></span>Copy for the forum</button>
           <button class="eu-btn" data-act="discord"><span data-i="ln:discord"></span>Copy for Discord</button>
-          <button class="eu-btn" data-act="text"><span data-i="fa:alignLeft"></span>Copy text</button>
+          <button class="eu-btn" data-act="text"><span data-i="ln:clipboard"></span>Copy text</button>
           <button class="eu-btn" data-act="share"><span data-i="fa:shareNodes"></span>Share</button>
         </div>
       </div>

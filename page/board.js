@@ -3,12 +3,14 @@ const ICONS=__ICONS__;
 const D=JSON.parse(document.getElementById("board-data").textContent||"null")||{};
 const HOME="https://board.eurth.org";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const ic=n=>`<span class="ic" aria-hidden="true">${ICONS[n]||""}</span>`;
+let lineSeq=0;
+const ic=n=>n.startsWith("ln:")?`<span class="ic eu-line" aria-hidden="true">${(ICONS[n]||"").replaceAll("Q0Q","_"+(++lineSeq))}</span>`:`<span class="ic" aria-hidden="true">${ICONS[n]||""}</span>`;
 const fmt=n=>n==null?"–":Math.round(n).toLocaleString("en-GB");
 const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s);
 const fill=()=>document.querySelectorAll("[data-i]").forEach(el=>{const n=el.dataset.i;el.removeAttribute("data-i");el.insertAdjacentHTML("afterbegin",ic(n))});
 const setText=(sel,t)=>{const el=$(sel);if(el)el.textContent=t};
+const replayLines=root=>{if(calm||!root)return;root.querySelectorAll("svg.eu-line-moving").forEach(s=>{try{s.setCurrentTime(0)}catch(e){}})};
 
 /* ---------- dates and weeks ---------- */
 const DAY=864e5;
@@ -81,7 +83,7 @@ function spark(el,vals,meths,{stroke="currentColor",label="",unit=""}={}){
 }
 
 /* ---------- section nav ---------- */
-const SECS=[["passengers","Passengers","fa:users"],["arrivals","Arrivals","fa:planeArrival"],["paths","Flight paths","fa:chartLine"],["boarding","Boarding","fa:ticket"],["passport","Passport control","fa:passport"],["report","Flight report","fa:bullhorn"]];
+const SECS=[["passengers","Passengers","fa:users"],["arrivals","Arrivals","fa:planeArrival"],["paths","Flight paths","fa:chartLine"],["boarding","Boarding","fa:ticket"],["passport","Passport control","fa:passport"],["manifest","Manifest","fa:clipboardList"]];
 $("#secnav").innerHTML=SECS.map(([id,n,i])=>`<a href="#${id}" data-s="${id}">${ic(i)}<span class="lbl">${n}</span></a>`).join("");
 
 /* ---------- passengers ---------- */
@@ -119,7 +121,8 @@ $("#thead").addEventListener("click",e=>{const b=e.target.closest(".sort");if(!b
 const charted=P.filter(p=>p.points>0);
 const S={mode:"each",scale:"num",period:52,on:new Set(["forum","ns","discord","patreon","reddit"].filter(id=>byId[id].points))};
 const chipsEl=$("#chips");
-function renderChips(){chipsEl.innerHTML=P.map(p=>{const dis=!p.points||(S.mode==="sum"&&p.kind!=="audience");return `<button type="button" class="chip" role="checkbox" style="--c:${p.color}" data-p="${p.id}" aria-checked="${S.on.has(p.id)&&!dis}" ${dis?"disabled":""} title="${dis?(p.points?"Not people, so not in the total":"No number yet"):""}"><span class="box">${ic("fa:check")}</span>${ic(p.icon)}<span>${esc(p.short)}</span></button>`}).join("")}
+function renderChips(){if(!chipsEl.children.length)chipsEl.innerHTML=P.map(p=>`<button type="button" class="chip" role="checkbox" style="--c:${p.color}" data-p="${p.id}"><span class="box">${ic("ln:confirm")}</span>${ic(p.icon)}<span>${esc(p.short)}</span></button>`).join("");
+ chipsEl.querySelectorAll(".chip").forEach(b=>{const p=byId[b.dataset.p];const dis=!p.points||(S.mode==="sum"&&p.kind!=="audience");const on=S.on.has(p.id)&&!dis;if(b.getAttribute("aria-checked")!==String(on)){b.setAttribute("aria-checked",String(on));if(on)replayLines(b.querySelector(".box"))}b.disabled=dis;b.title=dis?(p.points?"Not people, so not in the total":"No number yet"):""})}
 function setSeg(id,v){document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v==String(v))))}
 const chartEl=$("#chart");let hoverI=null,geom=null;
 function series(k=S.period+1){const from=N-k;return charted.filter(p=>S.on.has(p.id)&&(S.mode==="each"||p.kind==="audience")).map(p=>{let v=p.hist.slice(from),m=p.meth.slice(from);if(S.mode==="sum"){const f=v.findIndex(x=>x!=null);if(f>0){v=v.map((x,i)=>i<f?0:x);m=m.map((x,i)=>i<f?EST:x)}}if(S.mode==="each"&&S.scale==="pct"){const b=v.find(x=>x!=null&&x>0);v=v.map(x=>b&&x!=null?(x/b-1)*100:null)}return{p,v,m,from}})}
@@ -227,7 +230,7 @@ setText("#st-in-k",`Introduction${introsMonth===1?"":"s"} in ${toD(LAST).toLocal
 setText("#st-7-k",val("forum_signups_7d")===1?"New member in the last 7 days":"New members in the last 7 days");
 $("#hello").innerHTML=HELLO.map(([t,sl,id,d,r,user,av])=>`<li class="withav"><span class="av" aria-hidden="true" data-l="${esc((user||t).trim().charAt(0).toUpperCase())}">${av&&/^https:\/\//.test(av)?`<img src="${esc(av)}" alt="" width="44" height="44" loading="lazy" decoding="async">`:""}</span><a href="${T(sl,id)}" target="_blank" rel="noopener">${esc(t)}</a><span class="meta">${user?`@${esc(user)}, `:""}${r-1} welcome repl${r-1===1?"y":"ies"}</span><span class="side"><b>${short(d)}</b>arrived</span></li>`).join("");
 document.querySelectorAll("#hello .av img").forEach(img=>img.addEventListener("error",()=>img.remove(),{once:true}));
-const SOC=[["Email","fa:envelope",/android\.gm$|^mail\.|webmail|outlook\.(live|office)/,0],["Search engines","fa:magnifyingGlass",/(^|\.)(google|bing|duckduckgo|brave|qwant|yandex|ecosia|yahoo|startpage|baidu|kagi|naver)\.|googlequicksearchbox/,0],["NationStates","fa:flag",/nationstates/,1],["Reddit","ln:reddit",/reddit/,1],["Discord","ln:discord",/discord/,1],["Facebook","fab:facebook",/facebook|(^|\.)fb\.(com|me)/,0],["Patreon","fab:patreon",/patreon/,1],["Bluesky","fab:bluesky",/bsky/,1],["Mastodon","ln:mastodon",/mastodon|mstdn/,1],["X","ln:twitterX",/^(x\.com|t\.co|twitter\.com|mobile\.twitter\.com)$/,1],["Instagram","ln:instagram",/instagram/,1],["Threads","fab:threads",/threads\.(net|com)/,1],["Spotify","ln:spotify",/spotify/,1],["Eurth's own sites","fa:earthEurope",/(^|\.)eurth\.org$/,1],["Old Europans links","fa:link",/europans/,1]];
+const SOC=[["Email","ln:email",/android\.gm$|^mail\.|webmail|outlook\.(live|office)/,0],["Search engines","ln:search",/(^|\.)(google|bing|duckduckgo|brave|qwant|yandex|ecosia|yahoo|startpage|baidu|kagi|naver)\.|googlequicksearchbox/,0],["NationStates","fa:flag",/nationstates/,1],["Reddit","ln:reddit",/reddit/,1],["Discord","ln:discord",/discord/,1],["Facebook","fab:facebook",/facebook|(^|\.)fb\.(com|me)/,0],["Patreon","fab:patreon",/patreon/,1],["Bluesky","fab:bluesky",/bsky/,1],["Mastodon","ln:mastodon",/mastodon|mstdn/,1],["X","ln:twitterX",/^(x\.com|t\.co|twitter\.com|mobile\.twitter\.com)$/,1],["Instagram","ln:instagram",/instagram/,1],["Threads","fab:threads",/threads\.(net|com)/,1],["Spotify","ln:spotify",/spotify/,1],["Eurth's own sites","fa:earthEurope",/(^|\.)eurth\.org$/,1],["Old Europans links","ln:link",/europans/,1]];
 const REF=D.referrals||{rows:[]};
 const routeOf=h=>SOC.findIndex(g=>g[2].test(h));
 const routes=SOC.map(([n,i,,own],gi)=>{const rs=REF.rows.filter(r=>routeOf(r[0])===gi);return{n,i,own,v:rs.reduce((a,r)=>a+r[2],0),t:rs.map(r=>`${r[0]} ${r[2]}`).join(", ")}});
@@ -243,7 +246,7 @@ $("#routes").innerHTML=(got.length?`<p class="routekey"><span><i></i>Eurth's own
 const plat=(id,word)=>{const p=byId[id];return p.value==null?null:`${fmt(p.value)} ${word}`};
 const elsewhere=[plat("ns","nations in the Eurth region on NationStates"),plat("discord","members on Discord"),plat("x","followers on X"),plat("patreon","members on Patreon"),plat("reddit","on Reddit"),plat("bluesky","on Bluesky"),plat("instagram","on Instagram"),plat("mastodon","on Mastodon"),plat("threads","on Threads")].filter(Boolean);
 const hot0=(D.hot||[])[0];
-const R={title:`Eurth community report, week ${isoWeek(END)} (${dayY(END)})`,lines:[
+const R={title:`Eurth manifest, week ${isoWeek(END)} (${dayY(END)})`,lines:[
  members!=null&&`The Eurth forum has ${fmt(members)} members: ${fmt(val("forum_signups_30d"))} joined in the last 30 days, ${fmt(val("forum_signups_7d"))} this week.`,
  val("forum_active_90d")!=null&&`${fmt(val("forum_active_90d"))} members posted in the last 90 days. The forum had ${fmt(posts7)} posts this week${pp!=null?`, ${Math.abs(pp)}% ${pp>=0?"above":"below"} its 30-day average`:""}.`,
  hot0&&`Busiest thread: “${hot0[0]}” in ${hot0[3]}, with ${hot0[4]} posts.`,
@@ -257,7 +260,7 @@ setText("#src-when",`Last check-in: ${dayY(toD(LAST))}. The Worker reads the pub
 /* ---------- copy, share, download ---------- */
 const toastEl=$("#toast");let tt;
 function toast(m){toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toastEl.hidden=true,2600)}
-async function copy(text,said,btn){try{await navigator.clipboard.writeText(text)}catch(e){toast("That didn't copy. Your browser may not allow it here.");return}toast(said);if(btn){const i=btn.querySelector(".ic");if(i){const old=i.innerHTML;i.innerHTML=ICONS["ln:confirm"];setTimeout(()=>i.innerHTML=old,2000)}}}
+async function copy(text,said,btn){try{await navigator.clipboard.writeText(text)}catch(e){toast("That didn't copy. Your browser may not allow it here.");return}toast(said);if(btn){const i=btn.querySelector(".ic");if(i){const old=i.outerHTML;const tmp=document.createElement("span");tmp.innerHTML=ic(i.querySelector("svg.eu-line-moving")&&/clipboard/i.test(btn.innerHTML)?"ln:clipboardToClipboardCheckTransition":"ln:confirm");const nw=tmp.firstChild;i.replaceWith(nw);setTimeout(()=>{if(nw.isConnected){tmp.innerHTML=old;nw.replaceWith(tmp.firstChild)}},2000)}}}
 let dl=null;(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}})();
 async function save(filename,data){
  if(dl){try{await dl.save({filename,data});toast("Saved "+filename+".")}catch(e){if(e&&e.code!=="declined")toast("That file couldn't be saved here.")}return}
@@ -277,7 +280,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-act]
  else if(a==="share")openShare();
  else if(a==="mdtable")copy(mdBoard(),"Markdown copied: paste it into the forum or a wiki.",b);
  else if(a==="mdreport")copy(`## ${R.title}\n\n`+R.lines.map(l=>"- "+l).join("\n")+`\n\n[See all the numbers](${HOME})`,"Copied for the forum.",b);
- else if(a==="discord")copy(`**${R.title}** :airplane_arriving:\n`+R.lines.map(l=>"> "+l).join("\n")+`\n<${HOME}>`,"Copied for Discord.",b);
+ else if(a==="discord")copy(`**${R.title}** :clipboard:\n`+R.lines.map(l=>"> "+l).join("\n")+`\n<${HOME}>`,"Copied for Discord.",b);
  else if(a==="text")copy(R.title+"\n\n"+R.lines.join("\n")+"\n\n"+HOME,"Text copied.",b);
  else if(a==="csv")save(`eurth-board-${S.period}w.csv`,csv());
  else if(a==="svg")save("eurth-board-flight-paths.svg",svgOut());
@@ -316,7 +319,12 @@ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){lin
 document.querySelectorAll("main .sec").forEach(s=>io.observe(s));
 links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:calm?"auto":"smooth"});try{history.replaceState(null,"","#"+a.dataset.s)}catch(_){}}));
 fill();
-document.addEventListener("pointerover",e=>{const b=e.target.closest(".eu-btn,.secnav a");if(!b||b._r)return;b._r=1;setTimeout(()=>b._r=0,900);b.querySelectorAll(".ic svg").forEach(s=>{if(s.querySelector("animate")){const p=s.parentNode,h=p.innerHTML;p.innerHTML=h}})});
+const lineEntered=e=>{const h=e.target?.closest?.("a, button, summary, label");if(!h||(e.relatedTarget instanceof Node&&h.contains(e.relatedTarget)))return;replayLines(h)};
+document.addEventListener("pointerover",lineEntered,{passive:true});document.addEventListener("focusin",lineEntered);
+const lineWaiting=new WeakSet(),lineSeen=new WeakSet();
+const lineWatch=new IntersectionObserver(es=>{for(const {target,isIntersecting} of es){if(!isIntersecting)lineWaiting.add(target);else if(lineWaiting.has(target)){lineWaiting.delete(target);replayLines(target)}}});
+const watchLines=root=>root.querySelectorAll?.(".eu-line").forEach(el=>{if(!lineSeen.has(el)){lineSeen.add(el);lineWatch.observe(el)}});
+watchLines(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1){if(n.classList.contains("eu-line"))watchLines(n.parentNode);else watchLines(n)}}))).observe(document.body,{childList:true,subtree:true});
 render();
-const h=location.hash.slice(1);if(SECS.some(s=>s[0]===h))setTimeout(()=>document.getElementById(h).scrollIntoView(),50);
+const h0=location.hash.slice(1),h=h0==="report"?"manifest":h0;if(SECS.some(s=>s[0]===h))setTimeout(()=>document.getElementById(h).scrollIntoView(),50);
 }

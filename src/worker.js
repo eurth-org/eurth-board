@@ -16,6 +16,8 @@ import PAGE from './index.html';
 import ICON from './icon.svg';
 import OG from './og.png';
 import TOUCH from './apple-touch-icon.png';
+import ICON192 from './icon-192.png';
+import ICON512 from './icon-512.png';
 import TOOLS from './tools.json';
 
 const UA = 'eurth-board/1.0 (+https://board.eurth.org)';
@@ -264,6 +266,17 @@ export default {
     if (url.pathname === '/icon.svg' || url.pathname === '/favicon.ico') return file(ICON, 'image/svg+xml');
     if (url.pathname === '/og.png') return file(OG, 'image/png');
     if (url.pathname === '/apple-touch-icon.png') return file(TOUCH, 'image/png');
+    if (url.pathname === '/icon-192.png') return file(ICON192, 'image/png');
+    if (url.pathname === '/icon-512.png') return file(ICON512, 'image/png');
+    if (url.pathname === '/manifest.webmanifest') return file(JSON.stringify({
+      name: 'Eurth Board', short_name: 'Board', description: "The Eurth community's numbers, every week.",
+      start_url: '/', scope: '/', display: 'standalone', background_color: '#ffd100', theme_color: '#ffd100',
+      icons: [
+        { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' },
+        { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+        { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+      ],
+    }), 'application/manifest+json');
     if (url.pathname === '/sitemap.xml') return file(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://board.eurth.org/</loc><changefreq>weekly</changefreq></url></urlset>\n`, 'application/xml');
     if (url.pathname === '/robots.txt') return file('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://board.eurth.org/sitemap.xml\n', 'text/plain');
     if (url.pathname === '/api/latest') {
