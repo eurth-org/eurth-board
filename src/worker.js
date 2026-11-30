@@ -306,6 +306,12 @@ export default {
       const key = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
       if (!env.COLLECT_KEY || key !== env.COLLECT_KEY) return json({ error: 'Not allowed' }, 401);
       if (url.searchParams.get('backfill') === 'iiwiki') return json(await backfillIiwiki(env));
+      if (url.searchParams.get('peek') === 'iiwiki') {
+        const info = await getJSON(`${IIWIKI}?action=query&prop=categoryinfo&titles=Category:Eurth&format=json&formatversion=2`);
+        const tpl = await getJSON(`${IIWIKI}?action=parse&page=Template:Eurth_topics&prop=wikitext&format=json&formatversion=2`);
+        const w = tpl.parse?.wikitext || '';
+        return json({ info: info.query?.pages?.[0]?.categoryinfo, counting: w.split('\n').filter((l) => /PAGESIN|NUMBERIN|articles|count/i.test(l)).slice(0, 20) });
+      }
       return json(await collect(env, 'manual'));
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Use GET' }, 405);
