@@ -2300,11 +2300,16 @@ body{overflow-x:clip}
 .secscroll:hover{background:var(--hover)}
 .secscroll .ic{font-size:14px}
 .secscroll.left{left:0}.secscroll.right{right:0}
-.secnav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--radius-md);color:var(--ink);font:var(--type-label);text-decoration:none;white-space:nowrap}
-.secnav a .ic{font-size:18px;color:var(--accent-text)}
+.secwrap{padding-bottom:6px}
+.secnav a{--swatch:var(--sw);flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--radius-md) var(--radius-md) 0 0;color:var(--ink);font:var(--type-label);font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .15s,box-shadow .25s}
+.secnav a .ic{font-size:18px;color:var(--swatch)}
+.secnav a .lbl{display:inline-grid}
+.secnav a .lbl::after{content:attr(data-label)/"";grid-area:1/1;height:0;visibility:hidden;font-weight:700;pointer-events:none;user-select:none}
 .secnav a:hover{background:var(--hover)}
-.secnav a[aria-current=true]{background:var(--selected);color:var(--on-selected)}
-.secnav a[aria-current=true] .ic{color:var(--on-selected)}
+.secnav a[aria-current=true]{font-weight:700;box-shadow:inset 0 -3px 0 var(--swatch)}
+:root[data-theme=dark] .secnav a{--swatch:var(--swd)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .secnav a{--swatch:var(--swd)}}
+@media(prefers-reduced-motion:no-preference){.secnav a .ic{transition:transform .2s cubic-bezier(.3,1.6,.6,1)}.secnav a:hover .ic,.secnav a:focus-visible .ic{transform:translateY(-2px) rotate(-8deg)}}
 .sec{scroll-margin-top:calc(var(--eu-sticky-top,0px) + 8px);padding:56px 0 64px;border-top:1px solid var(--line)}
 .sec.alt{background:var(--surface-raised)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--eu-gutter)}
@@ -2509,7 +2514,7 @@ svg .lab{font-weight:700}
 .foot2 p>.ic{width:22px;font-size:18px;margin-top:3px;color:var(--accent-text);justify-content:center}
 .foot2 .heart{width:1em;margin:0;color:var(--love)}
 @media(max-width:1040px){.brow{grid-template-columns:64px minmax(0,1.5fr) max-content minmax(0,1fr) 100px 24px}.brow>.how,.brow>.bspark{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(4){border-left:0;padding-left:0}.kpi:nth-child(n+4){border-top:1px solid #22222240}}
-@media(max-width:860px){.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secwrap{order:2;flex-basis:100%;margin:0 -8px}.secnav a{padding:0 10px;border-radius:0}.secnav a[aria-current=true]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -3px 0 var(--accent-fill)}.secnav a[aria-current=true] .ic{color:var(--accent-text)}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secwrap{order:2;flex-basis:100%;margin:0 -8px}.secnav a{padding:0 10px}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.eu-topbar .lbl{display:none}.eu-brand-by{display:none}.sec{padding:40px 0 48px}.shead{grid-template-columns:minmax(0,1fr);gap:12px}.sicon{grid-row:auto;width:64px;height:64px;font-size:30px;border-radius:18px}.shead h2{font:var(--type-headline-sm)}.shead .lead{font:var(--type-body)}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi+.kpi{padding:14px 10px 6px 0;border-left:0;border-top:1px solid #22222240}.kpi:first-child{grid-column:1/-1;border-top:0}.kpi:nth-child(n+2):nth-child(odd){padding-left:12px;border-left:1px solid #22222240}
 .milestone{grid-template-columns:auto minmax(0,1fr)}.milestone .bar{grid-column:1/-1;grid-row:2}
@@ -2797,8 +2802,9 @@ function spark(el,vals,meths,{stroke="currentColor",label="",unit=""}={}){
 }
 
 /* ---------- section nav ---------- */
-const SECS=[["passengers","Passengers","fa:users"],["arrivals","Arrivals","fa:planeArrival"],["paths","Flight paths","fa:chartLine"],["boarding","Boarding","fa:ticket"],["passport","Passport control","fa:passport"],["manifest","Manifest","fa:clipboardList"]];
-$("#secnav").innerHTML=SECS.map(([id,n,i])=>`<a href="#${id}" data-s="${id}">${ic(i)}<span class="lbl">${n}</span></a>`).join("");
+// each section's colour, for its icon and underline: light theme, then dark theme (lightness differs, so colour is never the only cue)
+const SECS=[["passengers","Passengers","fa:users","#9a7400","#ffd100"],["arrivals","Arrivals","fa:planeArrival","#1d7fb3","#80c8e5"],["paths","Flight paths","fa:chartLine","#0e7f77","#4fd1c5"],["boarding","Boarding","fa:ticket","#c9610a","#fbb15d"],["passport","Passport control","fa:passport","#6a4c9c","#c3a9ec"],["manifest","Manifest","fa:clipboardList","#a3162a","#f28b82"]];
+$("#secnav").innerHTML=SECS.map(([id,n,i,sw,swd])=>`<a href="#${id}" data-s="${id}" style="--sw:${sw};--swd:${swd}">${ic(i)}<span class="lbl" data-label="${n}">${n}</span></a>`).join("");
 
 /* ---------- passengers ---------- */
 const members=val("forum_members"),posts7=val("forum_posts_7d"),posts30=val("forum_posts_30d");

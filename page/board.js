@@ -86,8 +86,9 @@ function spark(el,vals,meths,{stroke="currentColor",label="",unit=""}={}){
 }
 
 /* ---------- section nav ---------- */
-const SECS=[["passengers","Passengers","fa:users"],["arrivals","Arrivals","fa:planeArrival"],["paths","Flight paths","fa:chartLine"],["boarding","Boarding","fa:ticket"],["passport","Passport control","fa:passport"],["manifest","Manifest","fa:clipboardList"]];
-$("#secnav").innerHTML=SECS.map(([id,n,i])=>`<a href="#${id}" data-s="${id}">${ic(i)}<span class="lbl">${n}</span></a>`).join("");
+// each section's colour, for its icon and underline: light theme, then dark theme (lightness differs, so colour is never the only cue)
+const SECS=[["passengers","Passengers","fa:users","#9a7400","#ffd100"],["arrivals","Arrivals","fa:planeArrival","#1d7fb3","#80c8e5"],["paths","Flight paths","fa:chartLine","#0e7f77","#4fd1c5"],["boarding","Boarding","fa:ticket","#c9610a","#fbb15d"],["passport","Passport control","fa:passport","#6a4c9c","#c3a9ec"],["manifest","Manifest","fa:clipboardList","#a3162a","#f28b82"]];
+$("#secnav").innerHTML=SECS.map(([id,n,i,sw,swd])=>`<a href="#${id}" data-s="${id}" style="--sw:${sw};--swd:${swd}">${ic(i)}<span class="lbl" data-label="${n}">${n}</span></a>`).join("");
 
 /* ---------- passengers ---------- */
 const members=val("forum_members"),posts7=val("forum_posts_7d"),posts30=val("forum_posts_30d");

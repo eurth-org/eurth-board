@@ -20,6 +20,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
 
+- **Section tabs in colour** (15:45): as on gov.eurth.org, each section has its own colour for its icon and its underline, the current section is bold, and the icon tips up when pointed at (not with reduced motion). The underline sits clear of the blue reading-progress line.
 - **Section tabs on phones** (14:35): as on gov.eurth.org, the section links keep their names on narrow screens and scroll sideways under the name, with round arrows at the ends, faded edges, an underline on the current section, and the current section kept in view.
 - **IIWiki milestones** (14:05): the 2,600th, 2,801st and 2,900th pages, as announced on the forum, are dots on the IIWiki line, and the estimate between them meets them. The details show the pace: about 4 new pages a week in early 2025, 8 in the first half of 2026, about 6.5 now.
 - **Forum, real history** (13:55): forum members, active writers and sign-ups week by week since 2016, from the forum's Data Explorer report, replace the estimate.

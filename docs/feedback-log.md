@@ -40,3 +40,4 @@ Every point from Stijn's reviews, and the release that did it. The releases them
 | 34 | Europa is Eurth's own history: count it | 30 Nov, 12:30 (NationStates back to 2003) |
 | 35 | IIWiki milestones (2,600 on 16 Jan, 2,801 on 16 Jul, 2,900 on 22 Oct 2026) in the history, with the pace | 30 Nov, 14:05 |
 | 36 | On phones the section links shrink to icons: use gov.eurth.org's scrolling tabs | 30 Nov, 14:35 |
+| 37 | The progress line hides the current tab: coloured icons and underlines, and a small hover animation, as on gov.eurth.org | 30 Nov, 15:45 |
