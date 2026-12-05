@@ -14,7 +14,15 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.
 - **The checks every Eurth repo has:** accessibility (axe) and a smoke test in CI, Lighthouse on main, as in `@eurth/style`'s handbook. Today the deploy only builds the page.
 - **Also from the handbook:** `CLAUDE.md`, `LICENSE` and `llms.txt`; security headers that let eurth.org show the board in a frame (`frame-ancestors`, today `'none'`); the footer's thanks as the shared footer has them.
+- **The blue bar on the way up:** in the Eurth tools the blue bar slides back in when you scroll up (`@eurth/style` 1.15.0). The board draws its header by hand and does not do this yet; its "?" button is there all the way down.
+- **New `@eurth/style` releases by themselves:** the board takes a new release only when it is next built (a push to `main`). The tools have a nightly update for this.
 - **The tagline in the name's line:** "The community's numbers, every week" doesn't fit beside the six section links, so the board leaves it out. It could return as the section links move into a menu on narrow screens.
+
+## 5 December 2026: About
+
+- **About** (5 December): a window that says what the board does, where its numbers come from, that nothing about you is kept, where ideas go, and which keys it listens to, as on gov.eurth.org and flag.eurth.org. It opens from the About pill in the blue bar, from a "?" button at the right end of the name's line (so it is there wherever you are on the page) and with the ? key. The ? key can be switched off in the window, for speech input; the choice lasts for the visit.
+- **The Tools menu on a phone** (5 December): the list ran off the left of the screen, because the Tools pill sits at the left there. `@eurth/style` 1.15.4 opens it under the blue bar, from edge to edge; the board takes it with its next build.
+- **Section links, a little closer** (5 December): on a wide screen the "?" button takes 56px of the name's line, so the six section links sit 4px closer on each side and still fit at 1280px.
 
 ## 30 November 2026: the first week
 

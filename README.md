@@ -45,7 +45,7 @@ npx wrangler dev       # local
 
 Every push to `main` deploys through `.github/workflows/deploy.yml`, with the organisation secret `CLOUDFLARE_API_TOKEN`.
 
-The page follows [@eurth/style](https://style.eurth.org): the shared header (Tools menu and Deluminator; the Worker lists only tools whose launch date has passed) and footer, tokens and stylesheet, Font Awesome Free and line-md icons, and no requests to other addresses from the visitor's browser (only the members' avatars come from eurth.org).
+The page follows [@eurth/style](https://style.eurth.org): the shared header (About, the Tools menu and the Deluminator; the Worker lists only tools whose launch date has passed; About also opens from the "?" button on the name's line and with the ? key) and footer, tokens and stylesheet, Font Awesome Free and line-md icons, and no requests to other addresses from the visitor's browser (only the members' avatars come from eurth.org).
 
 What's next is in [roadmap.md](roadmap.md); every point from the reviews is in the [feedback log](docs/feedback-log.md).
 
