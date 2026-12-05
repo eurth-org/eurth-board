@@ -52,6 +52,8 @@ body{overflow-x:clip}
 .eu-deluminator-slot .ic,.eu-deluminator-slot svg{width:24px;height:24px}
 .eu-masthead .eu-brand{flex:none;white-space:nowrap}
 .eu-masthead .eu-bar{flex-wrap:nowrap;gap:12px}
+/* About's "?" button, at the right end of the name's line (as @eurth/style) */
+.eu-masthead .eu-masthead-actions{flex:none;margin-left:0}
 .eu-mark svg{width:100%;height:100%;display:block}
 .secwrap{position:relative;display:flex;min-width:0;margin-left:auto}
 .secnav{position:relative;display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -74,6 +76,8 @@ body{overflow-x:clip}
 :root[data-theme=dark] .secnav a{--swatch:var(--swd)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .secnav a{--swatch:var(--swd)}}
 @media(prefers-reduced-motion:no-preference){.secnav a .ic{transition:transform .2s cubic-bezier(.3,1.6,.6,1)}.secnav a:hover .ic,.secnav a:focus-visible .ic{transform:translateY(-2px) rotate(-8deg)}}
+/* on one line the "?" button takes 56px from the section links: they sit a little closer, so all six still fit at 1280px */
+@media(min-width:861px){.secnav a{gap:6px;padding:0 8px}}
 .sec{scroll-margin-top:calc(var(--eu-sticky-top,0px) + 8px);padding:56px 0 64px;border-top:1px solid var(--line)}
 .sec.alt{background:var(--surface-raised)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 var(--eu-gutter)}
@@ -263,6 +267,24 @@ svg .lab{font-weight:700}
 .dtop h3{font:var(--type-headline-sm);margin:0}
 .dtop p{margin:0;color:var(--ink-muted);font:var(--type-body-sm)}
 .dtop .x{margin-left:auto}
+/* About, as @eurth/style's own window: the title and Close stay in view, the text scrolls; two columns on a wide screen */
+.about{width:min(880px,calc(100vw - 2*var(--space-4)));max-height:min(760px,calc(100dvh - 2*var(--space-4)));padding:0;overflow:hidden}
+.about[open]{display:flex;flex-direction:column}
+.about .eu-dialog-top{flex:none;padding:var(--space-3) var(--space-3) var(--space-2) var(--space-5);border-bottom:1px solid var(--line)}
+.about .eu-dialog-top h2{margin:0}
+.about .abody{padding:var(--space-2) var(--space-5) var(--space-5);overflow-y:auto}
+@media(min-width:820px){.about .abody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--space-8)}}
+.about section{display:flex;flex-direction:column;gap:var(--space-2);margin-top:var(--space-4)}
+.about h3{display:flex;align-items:center;gap:var(--space-2);margin:0;font:var(--type-label)}
+.about h3 .ic{color:var(--accent-text)}
+.about p{margin:0}
+.about .setting{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)}
+.about .setting .eu-help{flex:1 1 200px}
+.about dl{display:grid;gap:var(--space-1);margin:0}
+.about dl div{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;min-height:var(--space-8)}
+.about dt{display:flex;gap:var(--space-1)}
+.about dd{margin:0}
+.about kbd{min-width:var(--space-6);padding:2px var(--space-2);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:var(--radius-sm);background:var(--surface-raised);font:var(--type-data);text-align:center}
 .dbig{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 12px}
 .dbig b{font:700 48px/1 var(--font-sans);letter-spacing:-.02em}
 .dchart{position:relative;height:200px;margin:8px 0}
@@ -278,7 +300,7 @@ svg .lab{font-weight:700}
 .foot2 p>.ic{width:22px;font-size:18px;margin-top:3px;color:var(--accent-text);justify-content:center}
 .foot2 .heart{width:1em;margin:0;color:var(--love)}
 @media(max-width:1040px){.brow{grid-template-columns:64px minmax(0,1.5fr) max-content minmax(0,1fr) 100px 24px}.brow>.how,.brow>.bspark{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:nth-child(4){border-left:0;padding-left:0}.kpi:nth-child(n+4){border-top:1px solid #22222240}}
-@media(max-width:860px){.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.secwrap{order:2;flex-basis:100%;margin:0 -8px}.secnav a{padding:0 10px}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.eu-masthead .eu-bar{flex-wrap:wrap;gap:0 12px;padding-bottom:0}.eu-masthead .eu-masthead-actions{margin-left:auto}.secwrap{order:2;flex-basis:100%;margin:0 -8px}.secnav a{padding:0 10px}.two{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.eu-topbar .lbl{display:none}.eu-brand-by{display:none}.sec{padding:40px 0 48px}.shead{grid-template-columns:minmax(0,1fr);gap:12px}.sicon{grid-row:auto;width:64px;height:64px;font-size:30px;border-radius:18px}.shead h2{font:var(--type-headline-sm)}.shead .lead{font:var(--type-body)}
 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi+.kpi{padding:14px 10px 6px 0;border-left:0;border-top:1px solid #22222240}.kpi:first-child{grid-column:1/-1;border-top:0}.kpi:nth-child(n+2):nth-child(odd){padding-left:12px;border-left:1px solid #22222240}
 .milestone{grid-template-columns:auto minmax(0,1fr)}.milestone .bar{grid-column:1/-1;grid-row:2}
@@ -293,6 +315,7 @@ svg .lab{font-weight:700}
 <header class="eu-header" id="top">
   <div class="eu-topbar"><div class="eu-bar">
     <div class="eu-header-actions">
+      <button type="button" class="eu-barlink eu-about-pill" data-about aria-haspopup="dialog" data-i="fa:circleInfo"><span class="eu-about-label">About</span></button>
       <details class="eu-menu" id="toolsmenu">
         <summary class="eu-barlink">Tools <span class="eu-chevron" data-i="ln:chevronDown"></span></summary>
         <ul class="eu-menu-list" id="toolslist"><li><a href="https://tools.eurth.org/?ref=board.eurth.org">All tools<span>Free worldbuilding tools</span></a></li></ul>
@@ -304,6 +327,7 @@ svg .lab{font-weight:700}
     <div class="eu-bar">
       <a class="eu-brand" href="#passengers" title="Community Board: back to the top"><span class="eu-yurt eu-mark" aria-hidden="true">__ICON__</span><span class="eu-brand-name">Community Board</span><span class="eu-brand-by">by Eurth</span></a>
       <div class="secwrap" id="secwrap"><button type="button" class="secscroll left" aria-label="Show earlier sections" hidden><span data-i="fa:chevronLeft"></span></button><nav class="secnav" id="secnav" aria-label="Sections"></nav><button type="button" class="secscroll right" aria-label="Show more sections" hidden><span data-i="fa:chevronRight"></span></button></div>
+      <div class="eu-masthead-actions"><button type="button" class="eu-btn eu-btn--icon" data-about aria-haspopup="dialog" aria-label="About Community Board and keyboard shortcuts" data-tip="About and shortcuts (?)" data-i="fa:circleQuestion"></button></div>
     </div>
     <div class="eu-progress" id="prog" aria-hidden="true"></div>
   </div>
@@ -471,6 +495,53 @@ svg .lab{font-weight:700}
   </div></div>
 </footer>
 
+<dialog class="eu-dialog about" id="about" aria-labelledby="a-title">
+  <div class="eu-dialog-top">
+    <h2 id="a-title"><span data-i="fa:circleQuestion"></span> About Community Board</h2>
+    <button type="button" class="eu-btn eu-btn--quiet eu-btn--icon" data-close aria-label="Close" data-i="ln:close"></button>
+  </div>
+  <div class="abody">
+    <div>
+      <section aria-labelledby="a-what">
+        <h3 id="a-what"><span data-i="fa:circleInfo"></span> What it does</h3>
+        <p>Community Board shows the Eurth community's numbers, week by week, on an airport-style board: who is on the forum, who follows Eurth on each platform, which roleplays are open and how newcomers found their way in.</p>
+        <p>Six sections, each with one question to answer: Passengers, Arrivals, Flight paths, Boarding, Passport control and the Manifest, which sums the week up in plain words to paste on the forum or Discord.</p>
+      </section>
+      <section aria-labelledby="a-numbers">
+        <h3 id="a-numbers"><span data-i="fa:database"></span> Where the numbers come from</h3>
+        <p>The numbers are saved every Monday morning. The forum, NationStates, Bluesky, Mastodon and IIWiki are read directly; platforms that show their numbers only to signed-in visitors are read in a browser the same morning. A reading that fails saves nothing, never a guess.</p>
+        <p>On the charts a dashed line is an estimate and a dot is a number that was checked. The forum's lists refresh every 15 minutes.</p>
+      </section>
+      <section aria-labelledby="a-kept">
+        <h3 id="a-kept"><span data-i="fa:userShield"></span> Nothing is kept</h3>
+        <p>Nothing about you is stored anywhere: no account, no cookies, no analytics. The page asks no other address for anything, except eurth.org for members' pictures.</p>
+      </section>
+      <section aria-labelledby="a-ideas">
+        <h3 id="a-ideas"><span data-i="fa:lightbulb"></span> Ideas</h3>
+        <p>Something missing, or a number that looks wrong? <a href="https://eurth.org">Say so on the Eurth forum</a>: the board grows by what the community asks of it.</p>
+      </section>
+    </div>
+    <div>
+      <section aria-labelledby="a-keys">
+        <h3 id="a-keys"><span data-i="fa:keyboard"></span> Keyboard</h3>
+        <dl>
+          <div><dt><kbd>&larr;</kbd><kbd>&rarr;</kbd></dt><dd>On the Flight paths chart: one week back or on</dd></div>
+          <div><dt><kbd>?</kbd></dt><dd>This window</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Close a window or a menu</dd></div>
+        </dl>
+        <p class="setting">
+          <button type="button" class="eu-btn" id="singlekeys" aria-pressed="true">Single-key shortcuts: on</button>
+          <span class="eu-help">Turn them off if you use speech input, so a spoken word can't set one off.</span>
+        </p>
+      </section>
+      <section aria-labelledby="a-visit">
+        <h3 id="a-visit"><span data-i="fa:sliders"></span> Theme and motion</h3>
+        <p>The Deluminator in the blue bar switches between Auto, Light and Dark. Your choice lasts for this visit only: the next one starts on Auto.</p>
+        <p>Motion follows your device: where it asks for reduced motion, everything here holds still.</p>
+      </section>
+    </div>
+  </div>
+</dialog>
 <dialog class="eu-dialog" id="detail" aria-labelledby="d-name"></dialog>
 <dialog class="eu-dialog" id="sharedlg" aria-labelledby="s-title"></dialog>
 <div class="tip" id="tip" hidden></div>

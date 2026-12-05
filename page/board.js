@@ -298,6 +298,13 @@ if(TL.length)$("#toolslist").innerHTML=TL.filter(t=>t.kind==="tool").concat(hub?
 const menu=$("#toolsmenu");
 document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menu.open){menu.open=false;menu.querySelector("summary").focus()}});
+/* About (as @eurth/style): its pill in the blue bar, the "?" button on the name's line and the ? key open it,
+   unless you are typing, another window is open or single-key shortcuts are off (WCAG 2.1.4). For this visit only. */
+const about=$("#about"),keysBtn=$("#singlekeys");let singleKeys=true;
+document.addEventListener("click",e=>{if(e.target.closest("[data-about]")&&!about.open)about.showModal()});
+about.addEventListener("click",e=>{if(e.target===e.currentTarget||e.target.closest("[data-close]"))about.close()});
+keysBtn.addEventListener("click",()=>{singleKeys=!singleKeys;keysBtn.setAttribute("aria-pressed",String(singleKeys));keysBtn.textContent="Single-key shortcuts: "+(singleKeys?"on":"off")});
+document.addEventListener("keydown",e=>{if(e.key!=="?"||!singleKeys||e.ctrlKey||e.metaKey||e.altKey)return;if(e.target.closest?.("input, textarea, select, [contenteditable]")||document.querySelector("dialog[open]"))return;e.preventDefault();about.showModal()});
 const DLM=__DELUM__;const root=document.documentElement,sysDark=matchMedia("(prefers-color-scheme: dark)");
 const themeName={auto:"Auto: light or dark, as your device is set",light:"Light, for this visit",dark:"Dark, for this visit"};
 let theme="auto";const delum=$("#delum");

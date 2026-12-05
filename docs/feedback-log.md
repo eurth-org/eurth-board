@@ -43,3 +43,5 @@ Every point from Stijn's reviews, and the release that did it. The releases them
 | 37 | The progress line hides the current tab: coloured icons and underlines, and a small hover animation, as on gov.eurth.org | 30 Nov, 15:45 |
 | 38 | Discord history from the member counts in the #welcome-doormat welcome messages | Handed off to Claude Code: `docs/handoff-discord.md` |
 | 39 | Patreon history from Patreon's own member charts | 30 Nov, 16:55 |
+| 40 | On a phone the Tools menu runs off the left of the screen and can't be read | 5 Dec: fixed in `@eurth/style` 1.15.4 (the list opens under the blue bar, edge to edge) |
+| 41 | An About window with info about the board, as on gov.eurth.org and flag.eurth.org, also from a "?" button in the pinned header | 5 Dec: About pill in the blue bar, "?" button on the name's line, the ? key |
