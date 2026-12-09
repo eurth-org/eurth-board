@@ -24,6 +24,11 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **The Tools menu on a phone** (5 December): the list ran off the left of the screen, because the Tools pill sits at the left there. `@eurth/style` 1.15.4 opens it under the blue bar, from edge to edge; the board takes it with its next build.
 - **Section links, a little closer** (5 December): on a wide screen the "?" button takes 56px of the name's line, so the six section links sit 4px closer on each side and still fit at 1280px.
 
+## 9 December 2026
+
+- **The weekly run on Mondays again:** Cloudflare counts day 1 as Sunday, so the run came a day early (6 December). It now says `MON`.
+- **Fresh numbers, 9 December:** forum 1,080 members, 49 writers; NationStates 262; IIWiki 2,940 (20 new in 30 days); Discord 317 (37 online); Bluesky 14; Mastodon 3. The browser numbers (Instagram, Threads, X, Patreon, the podcast, Reddit) are still from 30 November: the browser check-in needs the Mac mini linked.
+
 ## 30 November 2026: the first week
 
 The board went live at board.eurth.org, with real numbers from the first check-in.
