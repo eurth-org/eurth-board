@@ -10,7 +10,7 @@
   "preview_urls": false,
   "routes": [{ "pattern": "board.eurth.org", "custom_domain": true }],
   // Monday 05:44 UTC (06:44 in Brussels). The browser check-in follows at 08:13 Brussels time.
-  "triggers": { "crons": ["44 5 * * 1"] },
+  "triggers": { "crons": ["44 5 * * MON"] },
   // The database keeps its first name; only Workers see it.
   "d1_databases": [{ "binding": "DB", "database_name": "eurth-heartbeat", "database_id": "a90cf09a-67c4-44ef-9904-1f21f311efc8" }],
   // The page, the mark and the images are built into the Worker (npm run build, npm run images).
