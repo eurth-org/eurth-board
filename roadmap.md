@@ -27,7 +27,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 ## 9 December 2026
 
 - **The weekly run on Mondays again:** Cloudflare counts day 1 as Sunday, so the run came a day early (6 December). It now says `MON`.
-- **Fresh numbers, 9 December:** forum 1,080 members, 49 writers; NationStates 262; IIWiki 2,940 (20 new in 30 days); Discord 317 (37 online); Bluesky 14; Mastodon 3. The browser numbers (Instagram, Threads, X, Patreon, the podcast, Reddit) are still from 30 November: the browser check-in needs the Mac mini linked.
+- **Fresh numbers, 9 December:** forum 1,080 members, 49 writers; NationStates 262; IIWiki 2,940 (20 new in 30 days); Discord 317 (37 online); Bluesky 14; Mastodon 3. From Orioni's browser: Patreon 14, X 66, Instagram 13, Reddit 9, Threads 1, podcast 14 episodes (no new one).
 
 ## 30 November 2026: the first week
 
