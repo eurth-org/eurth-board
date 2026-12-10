@@ -1,5 +1,7 @@
 # Handoff: Discord history for Community Board
 
+> **10 December 2026:** the history since 2 December 2025 is in D1 (method `welcome`, start-of-day counts), and the Worker now adds new days itself once `DISCORD_BOT_TOKEN` is set. What is left from this handoff: step 6 (the token) and, if wanted, the history before 2 December 2025 with `?backfill=discord`. Rows are only added now (`ON CONFLICT DO NOTHING`); ignore the `DO UPDATE` in step 5.
+
 A task for Claude Code on Orioni's Mac. Paste everything below the line into Claude Code, started in a folder that holds both repos (or let it clone them).
 
 ---

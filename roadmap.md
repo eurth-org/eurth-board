@@ -8,7 +8,8 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 - **Delete the old Worker `eurth-heartbeat`:** Community Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
 - **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
-- **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret. Then the Monday reading asks Discord directly (no more refusals), and `?backfill=discord` reads the member count in every welcome message in #welcome-doormat, for Discord's real history. The steps for Claude Code on the Mac are in `docs/handoff-discord.md`.
+- **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret (`npx wrangler secret put DISCORD_BOT_TOKEN`). Then the Monday reading asks Discord directly (no more refusals), the Worker adds the daily welcome counts itself, and the task "Eurth Board Discord welcome counts" can be switched off. `?backfill=discord` can then add the history before 2 December 2025.
+- **Discord history before 2 December 2025:** the weekly estimate is still there. With the bot token, `?backfill=discord` reads it from #welcome-doormat; or the browser can read further back.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
 - **The forum report by itself:** with the Eurth.org connector's Data Explorer tools on (done in Discourse), a weekly scheduled task can run "Community Board: forum by week" and add posts and sign-ups history. This chat could not see the tools yet; a new chat should.
 - **Better history than straight lines:** the history before 30 November 2026 is an estimate (forum members from sampled join dates, the rest as a straight line from the day each account started). Where archive.org has snapshots of a profile, real numbers can replace the estimate, week by week.
@@ -23,6 +24,11 @@ Three parts: what comes next, what each release added (newest first), and what's
 - **About** (5 December): a window that says what the board does, where its numbers come from, that nothing about you is kept, where ideas go, and which keys it listens to, as on gov.eurth.org and flag.eurth.org. It opens from the About pill in the blue bar, from a "?" button at the right end of the name's line (so it is there wherever you are on the page) and with the ? key. The ? key can be switched off in the window, for speech input; the choice lasts for the visit.
 - **The Tools menu on a phone** (5 December): the list ran off the left of the screen, because the Tools pill sits at the left there. `@eurth/style` 1.15.4 opens it under the blue bar, from edge to edge; the board takes it with its next build.
 - **Section links, a little closer** (5 December): on a wide screen the "?" button takes 56px of the name's line, so the six section links sit 4px closer on each side and still fit at 1280px.
+
+## 10 December 2026: Discord, real history
+
+- **Discord, real history** (10 December): 314 days of Discord's member count, 2 December 2025 to 2 December 2026, read in the browser from Great A'Tuin's join and leave messages in #welcome-doormat. Each row is the count at the start of the day (Brussels time). They replace the dashed estimate on the chart without deleting it: rows are only added, and the 52 days that already had a row (51 weekly estimates and the reading of 30 November) kept it. The count went from 293 to 317 in the year; the bot's own numbers jump on 5–7 October (326) and 8 November (319).
+- **Discord, every week** (10 December): with `DISCORD_BOT_TOKEN` set, the Monday run adds the start-of-day count for every day since the newest welcome row. Until then the Claude task "Eurth Board Discord welcome counts" (Mondays at 07:52 Brussels time) does the same in the browser on the Mac mini. Both only add rows. `?backfill=discord` now reads leave messages too and never replaces a row.
 
 ## 9 December 2026
 
