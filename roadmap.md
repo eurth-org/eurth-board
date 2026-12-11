@@ -7,7 +7,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 ## Next
 
 - **Delete the old Worker `eurth-heartbeat`:** Community Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
-- **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret (`npx wrangler secret put DISCORD_BOT_TOKEN`). Then the Monday reading asks Discord directly (no more refusals), the Worker adds the daily welcome counts itself, and the task "Eurth Board Discord welcome counts" can be switched off. `?backfill=discord` can then add the history before 2 December 2025.
+- **Discord through the bot, first run:** `DISCORD_BOT_TOKEN` is set (12 December). The Monday run on 14 December is the first to use it: check that it reads Discord without errors and adds the welcome rows from 3 December. If it does, switch off the task "Eurth Board Discord welcome counts". `?backfill=discord` can then add the history before 2 December 2025; the bot needs View Channel and Read Message History in #welcome-doormat.
 - **Discord history before 2 December 2025:** the weekly estimate is still there. With the bot token, `?backfill=discord` reads it from #welcome-doormat; or the browser can read further back.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
 - **The forum report by itself:** with the Eurth.org connector's Data Explorer tools on (done in Discourse), a weekly scheduled task can run "Community Board: forum by week" and add posts and sign-ups history. This chat could not see the tools yet; a new chat should.
