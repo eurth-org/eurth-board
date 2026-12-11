@@ -7,7 +7,6 @@ Three parts: what comes next, what each release added (newest first), and what's
 ## Next
 
 - **Delete the old Worker `eurth-heartbeat`:** Community Board replaces it. Waiting for Stijn's OK; nothing is deleted without it.
-- **The browser check-in on the Mac mini:** the scheduled task "Eurth board weekly browser check-in" (Mondays at 08:13 Brussels time) needs "Require this computer" switched on, so it runs where the browser is.
 - **Discord through a bot:** set `DISCORD_BOT_TOKEN` as a Worker secret (`npx wrangler secret put DISCORD_BOT_TOKEN`). Then the Monday reading asks Discord directly (no more refusals), the Worker adds the daily welcome counts itself, and the task "Eurth Board Discord welcome counts" can be switched off. `?backfill=discord` can then add the history before 2 December 2025.
 - **Discord history before 2 December 2025:** the weekly estimate is still there. With the bot token, `?backfill=discord` reads it from #welcome-doormat; or the browser can read further back.
 - **Referrals per week:** the forum's referrals report covers a period that isn't recorded yet. Once it is known, Arrival routes can say "this week" and show how each route changes.
@@ -29,6 +28,7 @@ Three parts: what comes next, what each release added (newest first), and what's
 
 - **Discord, real history** (10 December): 314 days of Discord's member count, 2 December 2025 to 2 December 2026, read in the browser from Great A'Tuin's join and leave messages in #welcome-doormat. Each row is the count at the start of the day (Brussels time). They replace the dashed estimate on the chart without deleting it: rows are only added, and the 52 days that already had a row (51 weekly estimates and the reading of 30 November) kept it. The count went from 293 to 317 in the year; the bot's own numbers jump on 5–7 October (326) and 8 November (319).
 - **Discord, every week** (10 December): with `DISCORD_BOT_TOKEN` set, the Monday run adds the start-of-day count for every day since the newest welcome row. Until then the Claude task "Eurth Board Discord welcome counts" (Mondays at 07:52 Brussels time) does the same in the browser on the Mac mini. Both only add rows. `?backfill=discord` now reads leave messages too and never replaces a row.
+- **Both browser tasks on the Mac mini** (11 December): "Eurth Board weekly browser check-in" and "Eurth Board Discord welcome counts" now require the Mac mini, so they run where Chrome is.
 
 ## 9 December 2026
 
