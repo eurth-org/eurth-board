@@ -32,7 +32,7 @@ D1 database `eurth-heartbeat` (`a90cf09a-67c4-44ef-9904-1f21f311efc8`), first us
 
 - `COLLECT_KEY`: for `POST /api/collect`.
 - `DISCORD_GUILD_ID`: set to 274678876242837505.
-- `DISCORD_BOT_TOKEN`: set on 12 December 2026, from the Discord Digest bot (`eurth-org/quill`, token in its local `.env`). Without it, Discord usually refuses Cloudflare's servers, the browser check-in reads the number instead, and the task "Eurth Board Discord welcome counts" adds the daily history. The bot needs View Channel and Read Message History in #welcome-doormat.
+- `DISCORD_BOT_TOKEN`: set, but empty (12 December 2026): the token of the Discord Digest bot is not known, and an empty value counts as not set. Fill `~/Developer/quill/.env` and send it again with the command in that repo's README. Without it, Discord usually refuses Cloudflare's servers, the browser check-in reads the number instead, and the task "Eurth Board Discord welcome counts" adds the daily history. The bot needs View Channel and Read Message History in #welcome-doormat.
 
 ## Develop
 
